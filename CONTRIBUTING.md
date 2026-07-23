@@ -11,7 +11,7 @@ A paper must:
 3. provide enough methodological detail to fill every taxonomy field;
 4. not duplicate an existing arXiv identifier or title.
 
-Reference caches used only for conditioning, retrieval caches unrelated to inference acceleration, and papers known only from a repository name are out of scope.
+Diffusion language models (diffusion LLMs / dLLMs), reference caches used only for conditioning, retrieval caches unrelated to inference acceleration, and papers known only from a repository name are out of scope.
 
 ## Updating the catalog
 

@@ -15,6 +15,7 @@ FIELDS = [
 ]
 ALLOWED_TRAINING = {"training-free", "learned", "distillation-compatible", "system", "mixed", "unspecified"}
 ALLOWED_TRACKS = {"core", "systems", "adjacent", "survey/analysis"}
+FORBIDDEN_LANGUAGE_MODEL_TERMS = ("diffusion llm", "diffusion language model", "diffusion large language model", "dllm", "d-llm", "block diffusion llm")
 
 
 def error(message):
@@ -71,6 +72,9 @@ for line_number, row in enumerate(rows, 2):
         errors += error(f"{prefix}: unsupported track {row['track']!r}")
     if row["training"] not in ALLOWED_TRAINING:
         errors += error(f"{prefix}: unsupported training value {row['training']!r}")
+    searchable = " ".join((row["title"], row["scope"], row["backbone"])).casefold()
+    if any(term in searchable for term in FORBIDDEN_LANGUAGE_MODEL_TERMS):
+        errors += error(f"{prefix}: diffusion language models are out of scope")
 
 if errors:
     raise SystemExit(1)
