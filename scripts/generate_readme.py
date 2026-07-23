@@ -108,7 +108,6 @@ lines = [
     "- [✨ At a Glance](#-at-a-glance)",
     "- [🔎 Curation and Date Policy](#-curation-and-date-policy)",
     "- [🧩 Taxonomy](#-taxonomy)",
-    "- [🧰 Community Extension](#-community-extension)",
     "- [📝 Papers](#-papers)",
 ]
 for year in years:
@@ -159,20 +158,6 @@ lines.extend([
     f"| {badge('Policy', 'adaptive', 'd4a017')} | Refresh policy | fixed, similarity-aware, error-aware, search-based |",
     f"| {badge('Training', 'training-free', 'success')} | Extra optimization | training-free, learned, system |",
     "",
-    "## 🧰 Community Extension",
-    "",
-    "> This software extension is listed separately and is not included in the paper count.",
-    "",
-    f"- **{HICACHE_PLUS_PLUS['name']}** — A community-maintained extension of HiCache that adds a Dynamic Mode Decomposition / Prony exponential feature-forecast basis, PyPI packaging, and integrations for flow-matching 3D generators including Hunyuan3D, SAM 3D, and TRELLIS. The project's current benchmarks report a clear domain split: DMD is strongest on its tested flow-matching 3D generators, while polynomial Taylor/Hermite bases remain preferable on DiT-XL/2 ImageNet-256.",
-    "",
-    f"  *Maintainer: {HICACHE_PLUS_PLUS['maintainer']}*",
-    "",
-    f"  [GitHub]({HICACHE_PLUS_PLUS['code_url']}) · [PyPI]({HICACHE_PLUS_PLUS['package_url']}) · [Zenodo DOI](https://doi.org/{HICACHE_PLUS_PLUS['archive_doi']}) · [Preprint](https://doi.org/{HICACHE_PLUS_PLUS['preprint_doi']})",
-    "",
-    f"  {badge('Extends', 'HiCache', 'blue')} {badge('Version', HICACHE_PLUS_PLUS['version'], 'informational')} {badge('Basis', 'DMD / Prony', '8a2be2')} {badge('Scope', '3D generation', 'brightgreen')} {badge('License', 'MIT', '6c757d')}",
-    "",
-    f"  <sub>Release: {HICACHE_PLUS_PLUS['release_date']} · Software DOI: {HICACHE_PLUS_PLUS['archive_doi']}</sub>",
-    "",
     "## 📝 Papers",
     "",
 ])
@@ -200,6 +185,17 @@ for year in years:
         ])
         if paper["journal_reference"]:
             lines.extend(["", f"  <sub>Published reference: {paper['journal_reference']}</sub>"])
+        if paper["arxiv_id"] == "2508.16984":
+            lines.extend([
+                "",
+                f"  - **{HICACHE_PLUS_PLUS['name']}** *(software; not a paper)* — Dynamic Mode Decomposition / Prony exponential feature forecasting with PyPI packaging and flow-matching 3D integrations for Hunyuan3D, SAM 3D, and TRELLIS. Its current results show a domain split: DMD performs best on the tested flow-matching 3D generators, while polynomial Taylor/Hermite bases remain preferable on DiT-XL/2 ImageNet-256.",
+                "",
+                f"    [GitHub]({HICACHE_PLUS_PLUS['code_url']}) · [PyPI]({HICACHE_PLUS_PLUS['package_url']}) · [Zenodo DOI](https://doi.org/{HICACHE_PLUS_PLUS['archive_doi']}) · [Preprint](https://doi.org/{HICACHE_PLUS_PLUS['preprint_doi']})",
+                "",
+                f"    {badge('Version', HICACHE_PLUS_PLUS['version'], 'informational')} {badge('Basis', 'DMD / Prony', '8a2be2')} {badge('Scope', '3D generation', 'brightgreen')} {badge('License', 'MIT', '6c757d')}",
+                "",
+                f"    <sub>Maintainer: {HICACHE_PLUS_PLUS['maintainer']} · Release: {HICACHE_PLUS_PLUS['release_date']} · Software DOI: {HICACHE_PLUS_PLUS['archive_doi']}</sub>",
+            ])
         lines.append("")
     lines.extend(["</details>", ""])
 
