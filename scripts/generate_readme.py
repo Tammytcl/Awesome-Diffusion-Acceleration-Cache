@@ -8,6 +8,16 @@ ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "Paperlists.csv"
 README = ROOT / "README.md"
 VERIFIED_ON = "2026-07-23"
+HICACHE_PLUS_PLUS = {
+    "name": "HiCache++",
+    "maintainer": "Krishi Attri",
+    "version": "1.2.1",
+    "release_date": "2026-07-02",
+    "code_url": "https://github.com/Archerkattri/hicache-plus-plus",
+    "package_url": "https://pypi.org/project/hicache-pp/",
+    "archive_doi": "10.5281/zenodo.21122835",
+    "preprint_doi": "10.31224/7309",
+}
 
 
 def split_tags(value):
@@ -98,6 +108,7 @@ lines = [
     "- [✨ At a Glance](#-at-a-glance)",
     "- [🔎 Curation and Date Policy](#-curation-and-date-policy)",
     "- [🧩 Taxonomy](#-taxonomy)",
+    "- [🧰 Community Extension](#-community-extension)",
     "- [📝 Papers](#-papers)",
 ]
 for year in years:
@@ -147,6 +158,20 @@ lines.extend([
     f"| {badge('Reuse', 'forecasting', '8a2be2')} | Reuse mechanism | direct reuse, delta reuse, forecasting, correction |",
     f"| {badge('Policy', 'adaptive', 'd4a017')} | Refresh policy | fixed, similarity-aware, error-aware, search-based |",
     f"| {badge('Training', 'training-free', 'success')} | Extra optimization | training-free, learned, system |",
+    "",
+    "## 🧰 Community Extension",
+    "",
+    "> This software extension is listed separately and is not included in the paper count.",
+    "",
+    f"- **{HICACHE_PLUS_PLUS['name']}** — A community-maintained extension of HiCache that adds a Dynamic Mode Decomposition / Prony exponential feature-forecast basis, PyPI packaging, and integrations for flow-matching 3D generators including Hunyuan3D, SAM 3D, and TRELLIS. The project's current benchmarks report a clear domain split: DMD is strongest on its tested flow-matching 3D generators, while polynomial Taylor/Hermite bases remain preferable on DiT-XL/2 ImageNet-256.",
+    "",
+    f"  *Maintainer: {HICACHE_PLUS_PLUS['maintainer']}*",
+    "",
+    f"  [GitHub]({HICACHE_PLUS_PLUS['code_url']}) · [PyPI]({HICACHE_PLUS_PLUS['package_url']}) · [Zenodo DOI](https://doi.org/{HICACHE_PLUS_PLUS['archive_doi']}) · [Preprint](https://doi.org/{HICACHE_PLUS_PLUS['preprint_doi']})",
+    "",
+    f"  {badge('Extends', 'HiCache', 'blue')} {badge('Version', HICACHE_PLUS_PLUS['version'], 'informational')} {badge('Basis', 'DMD / Prony', '8a2be2')} {badge('Scope', '3D generation', 'brightgreen')} {badge('License', 'MIT', '6c757d')}",
+    "",
+    f"  <sub>Release: {HICACHE_PLUS_PLUS['release_date']} · Software DOI: {HICACHE_PLUS_PLUS['archive_doi']}</sub>",
     "",
     "## 📝 Papers",
     "",

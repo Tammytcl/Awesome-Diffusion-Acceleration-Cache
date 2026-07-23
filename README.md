@@ -18,6 +18,7 @@
 - [✨ At a Glance](#-at-a-glance)
 - [🔎 Curation and Date Policy](#-curation-and-date-policy)
 - [🧩 Taxonomy](#-taxonomy)
+- [🧰 Community Extension](#-community-extension)
 - [📝 Papers](#-papers)
   - [2026](#-2026)
   - [2025](#-2025)
@@ -67,6 +68,20 @@ The labels deliberately separate **what is cached**, **how it is reused**, and *
 | ![Reuse: forecasting](https://img.shields.io/static/v1?label=Reuse&message=forecasting&color=8a2be2) | Reuse mechanism | direct reuse, delta reuse, forecasting, correction |
 | ![Policy: adaptive](https://img.shields.io/static/v1?label=Policy&message=adaptive&color=d4a017) | Refresh policy | fixed, similarity-aware, error-aware, search-based |
 | ![Training: training-free](https://img.shields.io/static/v1?label=Training&message=training-free&color=success) | Extra optimization | training-free, learned, system |
+
+## 🧰 Community Extension
+
+> This software extension is listed separately and is not included in the paper count.
+
+- **HiCache++** — A community-maintained extension of HiCache that adds a Dynamic Mode Decomposition / Prony exponential feature-forecast basis, PyPI packaging, and integrations for flow-matching 3D generators including Hunyuan3D, SAM 3D, and TRELLIS. The project's current benchmarks report a clear domain split: DMD is strongest on its tested flow-matching 3D generators, while polynomial Taylor/Hermite bases remain preferable on DiT-XL/2 ImageNet-256.
+
+  *Maintainer: Krishi Attri*
+
+  [GitHub](https://github.com/Archerkattri/hicache-plus-plus) · [PyPI](https://pypi.org/project/hicache-pp/) · [Zenodo DOI](https://doi.org/10.5281/zenodo.21122835) · [Preprint](https://doi.org/10.31224/7309)
+
+  ![Extends: HiCache](https://img.shields.io/static/v1?label=Extends&message=HiCache&color=blue) ![Version: 1.2.1](https://img.shields.io/static/v1?label=Version&message=1.2.1&color=informational) ![Basis: DMD / Prony](https://img.shields.io/static/v1?label=Basis&message=DMD+%2F+Prony&color=8a2be2) ![Scope: 3D generation](https://img.shields.io/static/v1?label=Scope&message=3D+generation&color=brightgreen) ![License: MIT](https://img.shields.io/static/v1?label=License&message=MIT&color=6c757d)
+
+  <sub>Release: 2026-07-02 · Software DOI: 10.5281/zenodo.21122835</sub>
 
 ## 📝 Papers
 
