@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 import csv
+import urllib.parse
 from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "Paperlists.csv"
 README = ROOT / "README.md"
+VERIFIED_ON = "2026-07-23"
 
 
 def split_tags(value):
@@ -16,89 +18,169 @@ def link(label, url):
     return f"[{label}]({url})" if url else ""
 
 
-def compact_authors(value, limit=4):
+def compact_authors(value, limit=6):
     authors = split_tags(value)
     shown = authors[:limit]
     suffix = " et al." if len(authors) > limit else ""
     return "; ".join(shown) + suffix
 
 
-def escape(value):
-    return value.replace("|", "\\|")
+def badge(label, message, color):
+    query = urllib.parse.urlencode({"label": label, "message": message, "color": color})
+    return f"![{label}: {message}](https://img.shields.io/static/v1?{query})"
+
+
+def taxonomy_badges(paper):
+    badges = [badge("Method", paper["method"] or "Unnamed", "blue")]
+    colors = {
+        "Scope": "brightgreen",
+        "Unit": "orange",
+        "Reuse": "8a2be2",
+        "Policy": "d4a017",
+        "Training": "6c757d",
+    }
+    fields = [
+        ("Scope", "scope"),
+        ("Unit", "cache_unit"),
+        ("Reuse", "reuse_mechanism"),
+        ("Policy", "policy"),
+        ("Training", "training"),
+    ]
+    for label, field in fields:
+        for value in split_tags(paper[field]):
+            if value != "unspecified":
+                color = "success" if label == "Training" and value == "training-free" else colors[label]
+                badges.append(badge(label, value, color))
+    return " ".join(badges)
+
+
+def resource_links(paper):
+    resources = [link("Paper", paper["paper_url"]), link("Code", paper["code_url"])]
+    if paper["doi"]:
+        resources.append(link("DOI", f"https://doi.org/{paper['doi']}"))
+    return " · ".join(item for item in resources if item)
 
 
 with CATALOG.open(encoding="utf-8", newline="") as handle:
     papers = list(csv.DictReader(handle))
-papers.sort(key=lambda paper: (paper["first_submitted"], paper["title"]), reverse=True)
+
+papers_ascending = sorted(papers, key=lambda paper: (paper["first_submitted"], paper["title"]))
+number_by_id = {paper["arxiv_id"]: number for number, paper in enumerate(papers_ascending, 1)}
+papers = list(reversed(papers_ascending))
 years = sorted({paper["first_submitted"][:4] for paper in papers}, reverse=True)
-scope_counts = Counter(tag for paper in papers for tag in split_tags(paper["scope"]))
-unit_counts = Counter(tag for paper in papers for tag in split_tags(paper["cache_unit"]))
-revised_count = sum(paper["last_revised"] != paper["first_submitted"] for paper in papers)
-
-lines = [
-    '<div align="center">', "", "# Awesome Diffusion Acceleration Cache", "",
-    "[![Awesome](https://awesome.re/badge.svg)](https://awesome.re)",
-    f"![papers](https://img.shields.io/badge/papers-{len(papers)}-pink)",
-    "![updated](https://img.shields.io/badge/updated-2026--07--23-brightgreen)", "",
-    "A verified, taxonomy-driven catalog of cache and reuse methods for accelerating diffusion and flow-matching models.",
-    "", "</div>", "", "## Scope and Curation Policy", "",
-    "- **Core scope:** methods that skip, reuse, predict, compress, or share intermediate computation during iterative diffusion or flow-matching inference.",
-    "- **Adjacent scope:** diffusion policies, speech/motion/3D generation, world models, and diffusion language models are retained but labeled explicitly.",
-    "- **Authoritative metadata:** title, complete author order, first submission, latest revision, primary category, DOI, and journal reference are synchronized from the arXiv API.",
-    "- **Date convention:** yearly sections use the first arXiv submission date, not the identifier prefix, announcement month, or an unverified venue date.",
-    "- **No placeholder papers:** entries without a public primary source are not included; uncertain taxonomy values remain `unspecified` rather than guessed.",
-    "- **Canonical data:** edit taxonomy/code fields in `Paperlists.csv`; synchronize bibliographic fields with `python scripts/sync_arxiv_metadata.py`.",
-    "", "## Taxonomy", "",
-    "Each paper is described on independent axes instead of a single ambiguous keyword:", "",
-    "| Axis | Meaning | Typical values |", "|---|---|---|",
-    "| `track` | Catalog role | core, systems, adjacent, survey/analysis |",
-    "| `scope` | Task or modality | image, video, editing, policy, audio, motion/3D, world model, diffusion LLM |",
-    "| `backbone` | Main denoiser/model family | U-Net, DiT, autoregressive diffusion, diffusion LLM, system |",
-    "| `cache_unit` | Reused computational object | model output, latent, feature, block/layer, token, attention/KV, step, request |",
-    "| `reuse_mechanism` | How a cached value is produced | direct reuse, delta reuse, interpolation, forecasting, calibration/correction, learned approximation |",
-    "| `policy` | How refresh/reuse decisions are made | fixed, similarity, error-aware, magnitude/frequency-aware, budget/search, learned, system-aware |",
-    "| `training` | Extra optimization requirement | training-free, learned, distillation-compatible, system |", "",
-    "This taxonomy separates **what is cached**, **how it is reused**, and **when it is refreshed**—three concepts that were previously mixed together.",
-    "", "## Snapshot", "", f"- **Total papers:** {len(papers)}",
-    f"- **2025–2026 first submissions:** {sum(p['first_submitted'][:4] in {'2025', '2026'} for p in papers)}",
-    f"- **Papers with later arXiv revisions:** {revised_count}",
-    f"- **Scopes:** {', '.join(f'{key} ({value})' for key, value in scope_counts.most_common())}",
-    f"- **Most common cache units:** {', '.join(f'{key} ({value})' for key, value in unit_counts.most_common(8))}",
-    "", "## Papers", "",
-]
-
 by_year = defaultdict(list)
 for paper in papers:
     by_year[paper["first_submitted"][:4]].append(paper)
+
+scope_counts = Counter(tag for paper in papers for tag in split_tags(paper["scope"]))
+track_counts = Counter(paper["track"] for paper in papers)
+revised_count = sum(paper["last_revised"] != paper["first_submitted"] for paper in papers)
+recent_count = sum(paper["first_submitted"][:4] in {"2025", "2026"} for paper in papers)
+
+lines = [
+    '<div align="center">',
+    "",
+    "# 🎨 Awesome Diffusion Acceleration Cache 🚀",
+    "",
+    "[![Awesome](https://awesome.re/badge.svg)](https://awesome.re)",
+    badge("Papers", str(len(papers)), "ff69b4"),
+    badge("Verified", VERIFIED_ON, "success"),
+    badge("Metadata", "arXiv synced", "informational"),
+    "",
+    "**A verified and taxonomy-driven collection of cache, reuse, and forecasting methods for efficient diffusion and flow-matching inference.**",
+    "",
+    "*Titles, author order, submission dates, revision dates, categories, DOI, and journal references are synchronized from arXiv.*",
+    "",
+    "</div>",
+    "",
+    "## 🧭 Quick Navigation",
+    "",
+    "- [✨ At a Glance](#-at-a-glance)",
+    "- [🔎 Curation and Date Policy](#-curation-and-date-policy)",
+    "- [🧩 Taxonomy](#-taxonomy)",
+    "- [📝 Papers](#-papers)",
+]
 for year in years:
+    lines.append(f"  - [{year}](#-{year})")
+lines.extend([
+    "- [🤝 Contributing](#-contributing)",
+    "",
+    "## ✨ At a Glance",
+    "",
+    '<div align="center">',
+    "",
+    badge("Total papers", str(len(papers)), "ff69b4"),
+    badge("2025–2026", str(recent_count), "blueviolet"),
+    badge("Revised papers", str(revised_count), "informational"),
+    badge("Core methods", str(track_counts["core"]), "brightgreen"),
+    badge("Systems", str(track_counts["systems"]), "orange"),
+    badge("Adjacent", str(track_counts["adjacent"]), "yellow"),
+    "",
+    badge("Image", str(scope_counts["image"]), "2ea44f"),
+    badge("Video", str(scope_counts["video"]), "1f6feb"),
+    badge("Diffusion LLM", str(scope_counts["diffusion LLM"]), "8a2be2"),
+    badge("World models", str(scope_counts["world model"]), "d73a49"),
+    badge("Policy", str(scope_counts["policy"]), "f9c513"),
+    "",
+    "</div>",
+    "",
+    "## 🔎 Curation and Date Policy",
+    "",
+    "- **Core scope:** skip, reuse, forecast, compress, or share intermediate computation during iterative diffusion or flow-matching inference.",
+    "- **Adjacent scope:** diffusion policies, speech/motion/3D generation, world models, and diffusion language models are labeled explicitly.",
+    "- **Authoritative metadata:** title, complete author order, first submission, latest revision, primary category, DOI, and journal reference come from the arXiv API.",
+    "- **Date convention:** papers are grouped by their first arXiv submission date—not the arXiv identifier prefix, announcement month, or an unverified venue date.",
+    "- **Anti-hallucination rule:** entries without a public primary source are excluded; uncertain taxonomy values remain `unspecified` instead of being guessed.",
+    "- **Canonical data:** full author lists and metadata live in [`Paperlists.csv`](Paperlists.csv). Run `python scripts/sync_arxiv_metadata.py` before regenerating this page.",
+    "",
+    "## 🧩 Taxonomy",
+    "",
+    "The labels deliberately separate **what is cached**, **how it is reused**, and **when it is refreshed**.",
+    "",
+    "| Visual label | Axis | Examples |",
+    "|---|---|---|",
+    f"| {badge('Method', 'TeaCache', 'blue')} | Method name | TeaCache, ToCa, TaylorSeer |",
+    f"| {badge('Scope', 'video', 'brightgreen')} | Task or modality | image, video, policy, audio, diffusion LLM |",
+    f"| {badge('Unit', 'feature', 'orange')} | Cached object | feature, block/layer, token, attention/KV, latent |",
+    f"| {badge('Reuse', 'forecasting', '8a2be2')} | Reuse mechanism | direct reuse, delta reuse, forecasting, correction |",
+    f"| {badge('Policy', 'adaptive', 'd4a017')} | Refresh policy | fixed, similarity-aware, error-aware, search-based |",
+    f"| {badge('Training', 'training-free', 'success')} | Extra optimization | training-free, learned, system |",
+    "",
+    "## 📝 Papers",
+    "",
+])
+
+for year in years:
+    open_attribute = " open" if year in {"2025", "2026"} else ""
     lines.extend([
-        f"### {year}", "",
-        "| Submitted / revised | Method, paper, and authors | Track / scope | Cache unit | Reuse / policy | Training |",
-        "|---|---|---|---|---|---|",
+        f"### 🗓 {year}",
+        "",
+        f"<details{open_attribute}>",
+        f"<summary><b>{year} · {len(by_year[year])} papers</b></summary>",
+        "",
     ])
     for paper in by_year[year]:
-        resources = [link("paper", paper["paper_url"]), link("code", paper["code_url"])]
-        if paper["doi"]:
-            resources.append(link("DOI", f"https://doi.org/{paper['doi']}"))
-        resources = " · ".join(item for item in resources if item)
-        revision = paper["last_revised"] if paper["last_revised"] != paper["first_submitted"] else "same version"
-        details = (
-            f"**{escape(paper['method'] or '—')}** — {escape(paper['title'])}"
-            f"<br>*{escape(compact_authors(paper['authors']))}*"
-            f"<br>{resources} · `{paper['primary_category']}`"
-        )
+        number = number_by_id[paper["arxiv_id"]]
+        revised = paper["last_revised"] if paper["last_revised"] != paper["first_submitted"] else "same as submission"
+        lines.extend([
+            f"- **[{number}] {paper['title']}**",
+            "",
+            f"  *{compact_authors(paper['authors'])}*",
+            "",
+            f"  {resource_links(paper)} · `submitted {paper['first_submitted']}` · `revised {revised}` · `{paper['primary_category']}`",
+            "",
+            f"  {taxonomy_badges(paper)}",
+        ])
         if paper["journal_reference"]:
-            details += f"<br>Journal ref: {escape(paper['journal_reference'])}"
-        reuse = " / ".join(filter(None, [paper["reuse_mechanism"], paper["policy"]]))
-        lines.append(
-            f"| {paper['first_submitted']}<br>{revision} | {details} | "
-            f"{paper['track']}<br>{paper['scope']} | {paper['cache_unit']} | {reuse} | {paper['training']} |"
-        )
-    lines.append("")
+            lines.extend(["", f"  <sub>Published reference: {paper['journal_reference']}</sub>"])
+        lines.append("")
+    lines.extend(["</details>", ""])
+
 lines.extend([
-    "## Contributing", "",
-    "See [CONTRIBUTING.md](CONTRIBUTING.md). New entries must include a public primary source and all taxonomy fields.",
-    "", "## Acknowledgments", "",
-    "Maintained by EPIC Lab at Shanghai Jiao Tong University. Contributions and corrections are welcome through issues and pull requests.", "",
+    "## 🤝 Contributing", "",
+    "Please read [`CONTRIBUTING.md`](CONTRIBUTING.md). New entries need a public primary source and complete taxonomy fields.",
+    "", "## 🙏 Acknowledgments", "",
+    "Maintained by EPIC Lab at Shanghai Jiao Tong University. Corrections and contributions are welcome through issues and pull requests.", "",
 ])
+
 README.write_text("\n".join(lines), encoding="utf-8")
