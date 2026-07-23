@@ -1,483 +1,214 @@
-<div align=center>
+<div align="center">
 
-# 🎨 Awesome Diffusion Acceleration Cache 🚀
+# Awesome Diffusion Acceleration Cache
 
-<p>
+[![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
+![papers](https://img.shields.io/badge/papers-140-pink)
+![updated](https://img.shields.io/badge/updated-2026--07--23-brightgreen)
 
-[![Awesome](https://cdn.rawgit.com/sindresorhus/awesome/d7305f38d29fed78fa85652e3a63e154dd8e8829/media/badge.svg)](https://github.com/sindresorhus/awesome)
-![papercount](https://img.shields.io/badge/paper_count-68+-pink)
-[![Maintenance](https://img.shields.io/badge/maintained%3F-yes-green.svg)](https://github.com/Naereen/StrapDown.js/graphs/commit-activity)
-![GitHub stars](https://img.shields.io/github/stars/EPIC-Lab/Awesome-Diffusion-Acceleration-Cache.svg?style=social)
-
-👐👐 If you would like to contribute to this repository, feel free to email me at `ljc.mytcl@gmail.com`! 👐👐
-
-</p>
+A verified, taxonomy-driven catalog of cache and reuse methods for accelerating diffusion and flow-matching models.
 
 </div>
 
-## 📚 <span id="head1"> *Repository Description* </span>
-
-A curated list of research papers, resources, and advancements on **Diffusion Cache** and related efficient diffusion model acceleration techniques.
-
-This repository aims to provide a comprehensive and up-to-date collection of academic works focused on Diffusion Cache — a promising approach for accelerating diffusion models by caching intermediate features or latent states. It includes papers on model efficiency, memory optimization, reuse mechanisms, and inference speed-up in diffusion-based generative systems.
-
-**This repository is maintained by EPIC Lab at Shanghai Jiao Tong University**
-
-
-## 🔥 <span id="head1"> *Update News* </span>
-
-* **`2025/03/10`** 💥💥 We propose [TaylorSeer](https://arxiv.org/abs/2503.06923), achieving ~5× acceleration for DiTs with Taylor expansion-based feature forecasting!
-
-* **`2024/12/24`** 💥💥 Our work [DuCa](https://arxiv.org/abs/2412.18911) has been accepted by **ICLR 2025**! Congratulations to all collaborators!
-
-* **`2024/10/12`** 🚀🚀 We release our work [ToCa](https://arxiv.org/abs/2410.05317), achieving nearly lossless acceleration of **1.51×** on FLUX, **1.93×** on PixArt-α, and **2.36×** on OpenSora!
-
-* **`2024/08/24`** 🤗🤗 We release an open-source repo for diffusion model acceleration and caching techniques!
-
-
-## 📚 <span id="head1"> *Contents* </span>
-
-- [Awesome Diffusion Acceleration Cache](#-awesome-diffusion-acceleration-cache-)
-  - [U-Net Based Caching](#u-net-based-caching)
-  - [Diffusion Transformer (DiT) Caching](#diffusion-transformer-dit-caching)
-    - [Block-Level Caching](#block-level-caching)
-    - [Layer-Level Caching](#layer-level-caching)
-    - [Token-Level Caching](#token-level-caching)
-    - [Attention-Level Caching](#attention-level-caching)
-  - [Video Generation Caching](#video-generation-caching)
-  - [Multi-Modal & Others](#multi-modal--others)
-
-
-## 💬 <span id="head1"> *Keywords* </span>
-
-![](https://img.shields.io/badge/Method_Abbreviation-blue) ![](https://img.shields.io/badge/Application-green) ![](https://img.shields.io/badge/Cache_Mechanism-orange)
-
-
-## 📝 <span id="head1"> *Papers* </span>
-
-### 2023
-
-- **[1] Accelerating Text-to-Image Editing via Cache-Enabled Sparse Diffusion Inference**, AAAI 2024.
-  
-  *Yu, Zihao and Li, Haoyang and Fu, Fangcheng and Miao, Xupeng and Cui, Bin.*
-
-  [[Paper](https://arxiv.org/pdf/2305.17423)] [[Code](https://github.com/Hankpipi/diffusers-hetu)] ![](https://img.shields.io/badge/FISEdit-blue) ![](https://img.shields.io/badge/Image_Editing-green) ![](https://img.shields.io/badge/Sparse_Diffusion-orange)
-
-- **[2] DeepCache: Accelerating Diffusion Models for Free**, CVPR 2024.
-  
-  *Ma, Xinyin and Fang, Gongfan and Wang, Xinchao.*
-
-  [[Paper](https://arxiv.org/pdf/2312.00858)] [[Code](https://github.com/horseee/DeepCache)] ![](https://img.shields.io/badge/DeepCache-blue) ![](https://img.shields.io/badge/Image_Generation-green) ![](https://img.shields.io/badge/U_Net_Caching-orange)
-
-- **[3] Cache Me if You Can: Accelerating Diffusion Models through Block Caching**, CVPR 2024.
-
-  *Wimbauer, Felix and Wu, Bichen and Schoenfeld, Edgar and Dai, Xiaoliang and others.*
-
-  [[Paper](https://arxiv.org/pdf/2312.03209)] ![](https://img.shields.io/badge/Block_Caching-blue) ![](https://img.shields.io/badge/Image_Generation-green) ![](https://img.shields.io/badge/Block_Level_Cache-orange)
-
-- **[4] Approximate Caching for Efficiently Serving Diffusion Models**, NSDI 2024.
-  
-  *Adobe Research Team.*
-
-  [[Paper](https://arxiv.org/pdf/2312.04429)] ![](https://img.shields.io/badge/Approximate_Caching-blue) ![](https://img.shields.io/badge/Image_Generation-green) ![](https://img.shields.io/badge/Serving_System-orange)
-
-- **[5] Faster Diffusion: Rethinking the Role of the Encoder for Diffusion Model Inference**, NeurIPS 2024.
-  
-  *Li, Senmao and Hu, Taihang and Khan, Fahad Shahbaz and Li, Linxuan and Yang, Shiqi and others.*
-
-  [[Paper](https://arxiv.org/pdf/2312.09608)] [[Code](https://github.com/hutaiHang/Faster-Diffusion)] ![](https://img.shields.io/badge/FasterDiffusion-blue) ![](https://img.shields.io/badge/Image_Generation-green) ![](https://img.shields.io/badge/Text2Image-green) ![](https://img.shields.io/badge/Encoder_Caching-orange)
-
-
-### 2024
-
-- **[6] Cross-Attention Makes Inference Cumbersome in Text-to-Image Diffusion Models**, arXiv 2024.
-
-  *Liu, Haozhe and Zhang, Wentian and Xie, Jinheng and others.*
-
-  [[Paper](https://arxiv.org/pdf/2404.02747v1)] [[Code](https://github.com/HaozheLiu-ST/T-GATE)] ![](https://img.shields.io/badge/T_GATE_V1-blue) ![](https://img.shields.io/badge/Text2Image-green) ![](https://img.shields.io/badge/Attention_Gating-orange)
-
-- **[7] Faster Diffusion via Temporal Attention Decomposition**, TMLR 2024.
-
-  *Liu, Haozhe and Zhang, Wentian and Xie, Jinheng and Faccio, Francesco and others.*
-
-  [[Paper](https://arxiv.org/pdf/2404.02747)] [[Code](https://github.com/HaozheLiu-ST/T-GATE)] ![](https://img.shields.io/badge/T_GATE_V2-blue) ![](https://img.shields.io/badge/Text2Image-green) ![](https://img.shields.io/badge/Attention_Decomposition-orange)
-
-- **[8] Learning-to-Cache: Accelerating Diffusion Transformer via Layer Caching**, NeurIPS 2024.
-  
-  *Ma, Xinyin and Fang, Gongfan and Mi, Michael Bi and Wang, Xinchao.*
-
-  [[Paper](https://arxiv.org/pdf/2406.01733)] [[Code](https://github.com/horseee/learning-to-cache/)] ![](https://img.shields.io/badge/L2C-blue) ![](https://img.shields.io/badge/Image_Generation-green) ![](https://img.shields.io/badge/Layer_Caching-orange)
-
-- **[9] ∆-DiT: A Training-Free Acceleration Method Tailored for Diffusion Transformers**, arXiv 2024.
-  
-  *Chen, Pengtao and Shen, Mingzhu and Ye, Peng and Cao, Jianjian and others.*
-
-  [[Paper](https://arxiv.org/pdf/2406.01125)] ![](https://img.shields.io/badge/∆_DiT-blue) ![](https://img.shields.io/badge/Image_Generation-green) ![](https://img.shields.io/badge/Delta_Cache-orange)
-
-- **[10] DiTFastAttn: Attention Compression for Diffusion Transformer Models**, NeurIPS 2024.
-
-  *Yuan, Zhihang and Lu, Pu and Zhang, Hanling and Ning, Xuefei and others.*
-  
-  [[Paper](https://arxiv.org/pdf/2406.08552)] [[Code](https://github.com/thu-nics/DiTFastAttn)] ![](https://img.shields.io/badge/DiTFastAttn-blue) ![](https://img.shields.io/badge/Image_Generation-green) ![](https://img.shields.io/badge/Attention_Compression-orange)
-
-- **[11] Efficient Inference of Vision Instruction-Following Models with Elastic Cache**, ECCV 2024.
-  
-  *Liu, Zuyan and others.*
-
-  [[Paper](https://arxiv.org/pdf/2407.18121)] [[Code](https://github.com/liuzuyan/ElasticCache)] ![](https://img.shields.io/badge/ElasticCache-blue) ![](https://img.shields.io/badge/Vision_Language-green) ![](https://img.shields.io/badge/KV_Cache-orange)
-
-- **[12] FORA: Fast-Forward Caching in Diffusion Transformer Acceleration**, arXiv 2024.
-  
-  *Selvaraju, Pratheba and Ding, Tianyu and Chen, Tianyi and Zharkov, Ilya and others.*
-
-  [[Paper](https://arxiv.org/pdf/2407.01425)] [[Code](https://github.com/prathebaselva/FORA)] ![](https://img.shields.io/badge/FORA-blue) ![](https://img.shields.io/badge/Image_Generation-green) ![](https://img.shields.io/badge/Fast_Forward_Cache-orange)
-
-- **[13] Faster Image2Video Generation: A Closer Look at CLIP Image Embedding's Impact on Spatio-Temporal Cross-Attentions**, arXiv 2024.
-
-  *University of Western Australia Research Team.*
-
-  [[Paper](https://arxiv.org/pdf/2407.19205)] ![](https://img.shields.io/badge/VCUT-blue) ![](https://img.shields.io/badge/Image2Video-green) ![](https://img.shields.io/badge/Cross_Attention_Cache-orange)
-
-- **[14] Token Caching for Diffusion Transformer Acceleration**, arXiv 2024.
-
-  *Jinming Lou and Wenyang Luo and Yufan Liu and Bing Li and others.*
-
-  [[Paper](https://arxiv.org/pdf/2409.18523)] ![](https://img.shields.io/badge/TokenCache-blue) ![](https://img.shields.io/badge/Image_Generation-green) ![](https://img.shields.io/badge/Token_Cache-orange)
-
-- **[15] FRDiff: Feature Reuse for Universal Training-free Acceleration of Diffusion Models**, ECCV 2024.
-  
-  *Lee, Jungwon and Park, Suhyeon and others.*
-
-  [[Paper](https://arxiv.org/pdf/2312.03517)] [[Code](https://github.com/Jungwon-Lee/FRDiff)] ![](https://img.shields.io/badge/FRDiff-blue) ![](https://img.shields.io/badge/Image_Generation-green) ![](https://img.shields.io/badge/Feature_Reuse-orange)
-
-- **[16] FasterCache: Training-Free Video Diffusion Model Acceleration with High Quality**, arXiv 2024.
-
-  *Zhengyao Lv and Chenyang Si and Junhao Song and Zhenyu Yang and others.*
-  
-  [[Paper](https://arxiv.org/pdf/2410.19355)] [[Code](https://github.com/Vchitect/FasterCache)] ![](https://img.shields.io/badge/FasterCache-blue) ![](https://img.shields.io/badge/Video_Generation-green) ![](https://img.shields.io/badge/Dynamic_Feature_Reuse-orange)
-
-- **[17] ToCa: Accelerating Diffusion Transformers with Token-wise Feature Caching**, ICLR 2025.
-
-  *Chang Zou and Xuyang Liu and Ting Liu and Siteng Huang and Linfeng Zhang.*
-  
-  [[Paper](https://arxiv.org/pdf/2410.05317)] [[Code](https://github.com/Shenyi-Z/ToCa)] ![](https://img.shields.io/badge/ToCa-blue) ![](https://img.shields.io/badge/Image_Generation-green) ![](https://img.shields.io/badge/Video_Generation-green) ![](https://img.shields.io/badge/Token_Caching-orange)
-
-- **[18] HarmoniCa: Harmonizing Training and Inference for Better Feature Caching in Diffusion Transformer Acceleration**, ICML 2025.
-
-  *SenseTime Research Team.*
-  
-  [[Paper](https://arxiv.org/pdf/2410.01723)] [[Code](https://github.com/ModelTC/HarmoniCa)] ![](https://img.shields.io/badge/HarmoniCa-blue) ![](https://img.shields.io/badge/Image_Generation-green) ![](https://img.shields.io/badge/Training+Inference-orange)
-
-- **[19] Adaptive Caching for Faster Video Generation with Diffusion Transformers**, arXiv 2024.
-
-  *Kumara Kahatapitiya and Haozhe Liu and Sen He and Ding Liu and others.*
-  
-  [[Paper](https://adacache-dit.github.io/clarity/adacache_meta.pdf)] [[Code](https://github.com/AdaCache-DiT/AdaCache)] ![](https://img.shields.io/badge/AdaCache-blue) ![](https://img.shields.io/badge/Video_Generation-green) ![](https://img.shields.io/badge/Adaptive_Cache-orange)
-
-- **[20] Timestep Embedding Tells: It's Time to Cache for Video Diffusion Model**, CVPR 2025.
-
-  *Liu, Feng and Zhang, Shiwei and Wang, Xiaofeng and Wei, Yujie and others.*
-  
-  [[Paper](https://arxiv.org/pdf/2411.19108)] [[Code](https://github.com/LiewFeng/TeaCache)] ![](https://img.shields.io/badge/TeaCache-blue) ![](https://img.shields.io/badge/Video_Generation-green) ![](https://img.shields.io/badge/Timestep_Embedding-orange)
-
-- **[21] LazyDiT: Lazy Learning for the Acceleration of Diffusion Transformers**, AAAI 2025.
-
-  *Rice, Shawn and others.*
-
-  [[Paper](https://arxiv.org/pdf/2412.12444)] [[Code](https://github.com/shawnricecake/lazydit)] ![](https://img.shields.io/badge/LazyDiT-blue) ![](https://img.shields.io/badge/Image_Generation-green) ![](https://img.shields.io/badge/Video_Generation-green) ![](https://img.shields.io/badge/Lazy_Learning-orange)
-
-- **[22] Ca2-VDM: Efficient Autoregressive Video Diffusion Model with Causal Generation and Cache Sharing**, ICML 2025.
-
-  *Gao, Kaifeng and Shi, Jiaxin and Zhang, Hanwang and others.*
-  
-  [[Paper](https://arxiv.org/pdf/2411.16375)] [[Code](https://github.com/Dawn-LX/CausalCache-VDM/)] ![](https://img.shields.io/badge/Ca2_VDM-blue) ![](https://img.shields.io/badge/Video_Generation-green) ![](https://img.shields.io/badge/Causal_Cache-orange)
-
-- **[23] SmoothCache: A Universal Inference Acceleration Technique for Diffusion Transformers**, CVPR eLVM 2024.
-
-  *Roblox Research Team.*
-
-  [[Paper](https://arxiv.org/pdf/2411.10510)] [[Code](https://github.com/Roblox/SmoothCache)] ![](https://img.shields.io/badge/SmoothCache-blue) ![](https://img.shields.io/badge/Image_Generation-green) ![](https://img.shields.io/badge/Video_Generation-green) ![](https://img.shields.io/badge/Audio_Generation-green) ![](https://img.shields.io/badge/Smooth_Cache-orange)
-
-- **[24] Accelerating Diffusion Transformers with Dual Feature Caching**, ICLR 2025.
-
-  *Chang Zou and Evelyn Zhang and Runlin Guo and Haohang Xu and Conghui He and others.*
-  
-  [[Paper](https://arxiv.org/pdf/2412.18911)] [[Code](https://github.com/Shenyi-Z/DuCa)] ![](https://img.shields.io/badge/DuCa-blue) ![](https://img.shields.io/badge/Image_Generation-green) ![](https://img.shields.io/badge/Video_Generation-green) ![](https://img.shields.io/badge/Dual_Feature_Cache-orange)
-
+## Scope and Curation Policy
+
+- **Core scope:** methods that skip, reuse, predict, compress, or share intermediate computation during iterative diffusion or flow-matching inference.
+- **Adjacent scope:** diffusion policies, speech/motion/3D generation, world models, and diffusion language models are retained but labeled explicitly.
+- **Authoritative metadata:** title, complete author order, first submission, latest revision, primary category, DOI, and journal reference are synchronized from the arXiv API.
+- **Date convention:** yearly sections use the first arXiv submission date, not the identifier prefix, announcement month, or an unverified venue date.
+- **No placeholder papers:** entries without a public primary source are not included; uncertain taxonomy values remain `unspecified` rather than guessed.
+- **Canonical data:** edit taxonomy/code fields in `Paperlists.csv`; synchronize bibliographic fields with `python scripts/sync_arxiv_metadata.py`.
+
+## Taxonomy
+
+Each paper is described on independent axes instead of a single ambiguous keyword:
+
+| Axis | Meaning | Typical values |
+|---|---|---|
+| `track` | Catalog role | core, systems, adjacent, survey/analysis |
+| `scope` | Task or modality | image, video, editing, policy, audio, motion/3D, world model, diffusion LLM |
+| `backbone` | Main denoiser/model family | U-Net, DiT, autoregressive diffusion, diffusion LLM, system |
+| `cache_unit` | Reused computational object | model output, latent, feature, block/layer, token, attention/KV, step, request |
+| `reuse_mechanism` | How a cached value is produced | direct reuse, delta reuse, interpolation, forecasting, calibration/correction, learned approximation |
+| `policy` | How refresh/reuse decisions are made | fixed, similarity, error-aware, magnitude/frequency-aware, budget/search, learned, system-aware |
+| `training` | Extra optimization requirement | training-free, learned, distillation-compatible, system |
+
+This taxonomy separates **what is cached**, **how it is reused**, and **when it is refreshed**—three concepts that were previously mixed together.
+
+## Snapshot
+
+- **Total papers:** 140
+- **2025–2026 first submissions:** 115
+- **Papers with later arXiv revisions:** 71
+- **Scopes:** image (70), video (35), diffusion LLM (19), world model (5), policy (4), editing (4), scientific/motion (3), multimodal (2), audio (2)
+- **Most common cache units:** unspecified (75), feature (21), attention/KV (16), token (12), block/layer (10), step (6), latent (3), request (2)
+
+## Papers
+
+### 2026
+
+| Submitted / revised | Method, paper, and authors | Track / scope | Cache unit | Reuse / policy | Training |
+|---|---|---|---|---|---|
+| 2026-07-22<br>same version | **EVO** — Evolving Cache Schedules for Fast Diffusion Policy Inference<br>*Siying Wang; Kangye Ji; Di Wang; Fei Cheng*<br>[paper](https://arxiv.org/abs/2607.20293) · [code](https://github.com/pillom/EVO) · `cs.CV` | adjacent<br>policy | unspecified | direct reuse / budget/search | unspecified |
+| 2026-07-17<br>same version | **DiTango** — DiTango: Cost-Effective Parallel Diffusion Generation with Selective Attention State Reuse<br>*Yuyang Chen; Runxin Zhong; Zan Zong; Hengjie Li et al.*<br>[paper](https://arxiv.org/abs/2607.15650) · [DOI](https://doi.org/10.1145/3806645.3807581) · `cs.CV`<br>Journal ref: The 35th International Symposium on High-Performance Parallel and Distributed Computing (HPDC'26), July 13--16, 2026, Cleveland, OH, USA | core<br>image | attention/KV | direct reuse / system-aware | unspecified |
+| 2026-07-16<br>2026-07-22 | **LaCache** — LaCache: Exact Caching and Precision-Adaptive Inference for Diffusion Large Language Models<br>*Xingru Chen; Zelang Liang; Yongjia Ma; Jiqing Zhan et al.*<br>[paper](https://arxiv.org/abs/2607.16339) · `cs.AI` | adjacent<br>diffusion LLM | unspecified | direct reuse / adaptive | unspecified |
+| 2026-07-16<br>same version | **CODA** — CODA: Algorithm-Hardware Co-design for Edge Video Diffusion via NMP-Enabled Compute-Cache Operator Disaggregation<br>*Yuanpeng Zhang; YuXuan Wu; Yitong Xiao; Chenhao Xue et al.*<br>[paper](https://arxiv.org/abs/2607.14908) · `cs.AR` | systems<br>video | unspecified | direct reuse / system-aware | system |
+| 2026-07-14<br>2026-07-16 | **ACID** — ACID: Adaptive Caching for vIDeo generation<br>*Om Agrawal; Saurabh Agarwal; Aditya Akella*<br>[paper](https://arxiv.org/abs/2607.12358) · `cs.CV` | core<br>video | unspecified | direct reuse / adaptive | unspecified |
+| 2026-07-07<br>same version | **ActionCache** — Training-Free Acceleration for Vision-Language-Action Models with Action Caching and Refinement<br>*Ryuji Oi; Hikari Otsuka; Kosuke Matsushima; Yuki Ichikawa et al.*<br>[paper](https://arxiv.org/abs/2607.06370) · `cs.RO` | adjacent<br>policy | unspecified | direct reuse / unspecified | training-free |
+| 2026-06-30<br>same version | **Omni-Flow** — Omni-Flow: A Unified Workflow Orchestration and Distributed KV Cache Sharing Framework for Multimodal Inference<br>*Bin Xiao; Jingfu Dong; Changran Wang; Yitian Chen et al.*<br>[paper](https://arxiv.org/abs/2606.31093) · `cs.DC` | adjacent<br>multimodal | attention/KV | direct reuse / unspecified | unspecified |
+| 2026-06-30<br>same version | **OTCache** — OTCache: Optimal Transport for Geometry-Aware Caching in Diffusion Models<br>*Huanlin Gao; Fang Zhao; Qiang Hui; Fuyuan Shi et al.*<br>[paper](https://arxiv.org/abs/2606.31026) · [code](https://github.com/UnicomAI/OTCache) · `cs.LG` | core<br>image | unspecified | direct reuse / similarity/geometry-aware | unspecified |
+| 2026-06-25<br>2026-07-11 | **NaviCache** — NaviCache: Test-Time Self-Calibration Caching for Video Generation<br>*Zheqi Lv; Zhibo Zhu; Jinke Wang; Qi Tian et al.*<br>[paper](https://arxiv.org/abs/2606.26795) · `cs.CV` | core<br>video | unspecified | calibration/correction;direct reuse / adaptive | unspecified |
+| 2026-06-25<br>same version | **LearniBridge** — LearniBridge: Learnable Calibration of Feature Caching for Diffusion Models Acceleration<br>*Xuyue Huang; Zhe Chen; Wang Shen; Xiao-Ping Zhang*<br>[paper](https://arxiv.org/abs/2606.26778) · [code](https://github.com/Iiiiiiirene/LearniBridge) · `cs.CV` | core<br>image | feature | calibration/correction;learned approximation;direct reuse / unspecified | learned |
+| 2026-06-23<br>same version | **Chorus II** — Chorus II: Cross-Request Sparsity Reuse for Efficient Image-to-Video Generation<br>*Hao Liu; Chenghuan Huang; Hao Liu; Xing Cai et al.*<br>[paper](https://arxiv.org/abs/2606.25040) · `cs.CV` | systems<br>video | request | direct reuse / system-aware | unspecified |
+| 2026-06-22<br>same version | **Kamera** — Kamera: Unified Position-Invariant Multimodal KV Cache for Training-Free Reuse<br>*Bole Ma; Jan Eitzinger; Harald Koestler; Gerhard Wellein*<br>[paper](https://arxiv.org/abs/2606.23581) · `cs.DC` | adjacent<br>multimodal | attention/KV | direct reuse / unspecified | training-free |
+| 2026-06-19<br>same version | **HERALD** — HERALD: High-Throughput Block Diffusion LLM Serving via CPU-GPU Cooperative KV Cache Retrieval<br>*Omin Kwon; Doyeon Kim; Jongseok Park; Seung Yul Lee et al.*<br>[paper](https://arxiv.org/abs/2606.21633) · `cs.LG` | adjacent<br>diffusion LLM | attention/KV | direct reuse / system-aware | system |
+| 2026-06-14<br>same version | **MoECa** — MoECa: Aligning Feature Reuse with Expert Decomposition in Diffusion Transformers<br>*Maoliang Li; Haojing Chen; Jiayu Chen; Zihao Zheng et al.*<br>[paper](https://arxiv.org/abs/2606.15615) · `cs.LG` | core<br>image | feature | direct reuse / unspecified | unspecified |
+| 2026-06-11<br>same version | **BCS** — Budget-Constrained Step-Level Diffusion Caching<br>*Mingkun Lei; Tong Zhao; Liangyu Yuan; Chi Zhang*<br>[paper](https://arxiv.org/abs/2606.13496) · [code](https://github.com/Westlake-AGI-Lab/BudCache) · `cs.CV` | core<br>image | step | direct reuse / budget/search | unspecified |
+| 2026-06-04<br>same version | **ReCache** — ReCache: Learning Budget-Aware Caching Schedules for Diffusion Models via REINFORCE<br>*Mishan Aliev; Eva Neudachina; Ilya Bykov; Aleksandr Oganov et al.*<br>[paper](https://arxiv.org/abs/2606.06060) · [code](https://github.com/thecrazymage/ReCache) · `cs.CV` | core<br>image | unspecified | direct reuse / budget/search | learned |
+| 2026-05-30<br>same version | **WaveFilter** — WaveFilter: Enhancing the Long-Context Capability of Diffusion LLMs via Wavelet-Guided KV Cache Filtering<br>*Jinnan Yang; Yan Wang; Zhen Bi; Kehao Wu et al.*<br>[paper](https://arxiv.org/abs/2606.00724) · `cs.CL` | adjacent<br>diffusion LLM | attention/KV | direct reuse / frequency-aware | unspecified |
+| 2026-05-28<br>same version | **VideoMLA** — VideoMLA: Low-Rank Latent KV Cache for Minute-Scale Autoregressive Video Diffusion<br>*Hidir Yesiltepe; Jiazhen Hu; Tuna Han Salih Meral; Adil Kaan Akan et al.*<br>[paper](https://arxiv.org/abs/2605.30351) · `cs.CV` | core<br>video | attention/KV;latent | direct reuse / unspecified | unspecified |
+| 2026-05-27<br>same version | **Dynamic-dLLM** — Dynamic-dLLM: Dynamic Cache-Budget and Adaptive Parallel Decoding for Training-Free Acceleration of Diffusion LLM<br>*Tianyi Wu; Xiaoxi Sun; Yanhua Jiao; Yulin Li et al.*<br>[paper](https://arxiv.org/abs/2606.26120) · [code](https://github.com/TianyiWu233/DYNAMIC-DLLM) · `cs.CL` | adjacent<br>diffusion LLM | unspecified | direct reuse / adaptive;budget/search;system-aware | training-free |
+| 2026-05-26<br>2026-07-02 | **—** — Enabling KV Caching of Shared Prefix for Diffusion Language Models<br>*Younghun Go; Jaehoon Han; Changyong Shin; Chuck Yoo et al.*<br>[paper](https://arxiv.org/abs/2606.07571) · `cs.LG` | adjacent<br>diffusion LLM | unspecified | direct reuse / unspecified | unspecified |
+| 2026-05-25<br>same version | **—** — Quantized Keys Steal Attention: Bias Correction for KV-Cache Compression in Video Diffusion<br>*Tuna Tuncer; Felix Becker; Thomas Pfeil*<br>[paper](https://arxiv.org/abs/2605.26266) · `cs.LG` | core<br>video | attention/KV | calibration/correction;compression;direct reuse / unspecified | unspecified |
+| 2026-05-25<br>same version | **DiSC** — DiSC: Resolution-Scalable Acceleration of Diffusion Models by Exploiting Sparsity and Cached Token Reuse with Hash-based Distribution<br>*Jieon Yoon; Hangyeol Lee; Jaehoon Heo; Joo-Young Kim*<br>[paper](https://arxiv.org/abs/2605.25798) · `cs.AR` | core<br>image | token | direct reuse / unspecified | unspecified |
+| 2026-05-24<br>same version | **TCC** — Trajectory-Consistent Calibration for Cache-Accelerated Diffusion Models<br>*Mingyu Liang; Dingkun Xu; Jingwei Xu*<br>[paper](https://arxiv.org/abs/2605.24870) · `cs.CV` | core<br>image | unspecified | calibration/correction;direct reuse / unspecified | unspecified |
+| 2026-05-16<br>same version | **TACache** — Accelerating Rectified Flow Models via Trajectory-Aware Caching<br>*Xiao Liu; Kai Liu; Naiyang Guan; Hongliang Lu et al.*<br>[paper](https://arxiv.org/abs/2605.16789) · `cs.CV` | core<br>image | unspecified | calibration/correction;direct reuse / unspecified | unspecified |
+| 2026-05-13<br>same version | **Latent Reuse Limits** — On the Limits of Latent Reuse in Diffusion Models<br>*Yifeng Yu; Lu Yu*<br>[paper](https://arxiv.org/abs/2605.13448) · `stat.ML` | survey/analysis<br>image | latent | direct reuse / unspecified | unspecified |
+| 2026-05-10<br>same version | **Forcing-KV** — Forcing-KV: Hybrid KV Cache Compression for Efficient Autoregressive Video Diffusion Models<br>*Yicheng Ji; Zhizhou Zhong; Jun Zhang; Qin Yang et al.*<br>[paper](https://arxiv.org/abs/2605.09681) · `cs.CV` | core<br>video | attention/KV | compression;direct reuse / unspecified | unspecified |
+| 2026-05-09<br>2026-05-12 | **FlashClear** — FlashClear: Ultra-Fast Image Content Removal via Efficient Step Distillation and Feature Caching<br>*Yixin Tang; Jiawei Guo; Junxian Li; Zhiteng Li et al.*<br>[paper](https://arxiv.org/abs/2605.09003) · `cs.CV` | core<br>editing | feature | learned approximation;direct reuse / unspecified | learned |
+| 2026-05-07<br>same version | **Polestar** — Polestar: Drift-Aware Cache Calibration and Token Commitment for Efficient Inference of Diffusion LLMs<br>*Mingyu Lee; Akshat Ramachandran; Souvik Kundu; Tushar Krishna*<br>[paper](https://arxiv.org/abs/2607.14107) · `cs.CL` | adjacent<br>diffusion LLM | token | calibration/correction;direct reuse / error/sensitivity-aware | unspecified |
+| 2026-05-01<br>same version | **DARE** — DARE: Diffusion Language Model Activation Reuse for Efficient Inference<br>*Natalia Frumkin; Bokun Wang; Hung-Yueh Chiang; Chi-Chih Chang et al.*<br>[paper](https://arxiv.org/abs/2605.08134) · [code](https://github.com/enyac-group/DARE) · `cs.LG` | adjacent<br>diffusion LLM | feature | direct reuse / unspecified | unspecified |
+| 2026-04-24<br>same version | **EFCache** — Accelerating Frequency Domain Diffusion Models with Error-Feedback Event-Driven Caching<br>*Dong Liu; Haisheng Wang; Yanxuan Yu*<br>[paper](https://arxiv.org/abs/2604.22901) · [code](https://github.com/NoakLiu/FastFourierDiffusion) · `cs.LG` | core<br>image | unspecified | calibration/correction;direct reuse / error/sensitivity-aware;frequency-aware | unspecified |
+| 2026-04-22<br>2026-05-05 | **X-Cache** — X-Cache: Cross-Chunk Block Caching for Few-Step Autoregressive World Models Inference<br>*Yixiao Zeng; Jianlei Zheng; Chaoda Zheng; Shijia Chen et al.*<br>[paper](https://arxiv.org/abs/2604.20289) · `cs.CV` | adjacent<br>world model | block/layer | direct reuse / unspecified | unspecified |
+| 2026-04-06<br>same version | **Inter-Request Cache** — Beyond Few-Step Inference: Accelerating Video Diffusion Transformer Model Serving with Inter-Request Caching Reuse<br>*Hao Liu; Ye Huang; Chenghuan Huang; Zhenyi Zheng et al.*<br>[paper](https://arxiv.org/abs/2604.04451) · `cs.CV` | systems<br>video | request | direct reuse / system-aware | system |
+| 2026-03-25<br>same version | **HeteroCache** — Accelerating Diffusion-based Video Editing via Heterogeneous Caching: Beyond Full Computing at Sampled Denoising Timestep<br>*Tianyi Liu; Ye Lu; Linfeng Zhang; Chen Cai et al.*<br>[paper](https://arxiv.org/abs/2603.24260) · `cs.CV` | core<br>video;editing | step | direct reuse / unspecified | unspecified |
+| 2026-03-23<br>same version | **WorldCache** — WorldCache: Content-Aware Caching for Accelerated Video World Models<br>*Umair Nawaz; Ahmed Heakl; Ufaq Khan; Abdelrahman Shaker et al.*<br>[paper](https://arxiv.org/abs/2603.22286) · `cs.CV` | adjacent<br>video;world model | unspecified | direct reuse / unspecified | unspecified |
+| 2026-03-19<br>same version | **EntropyCache** — EntropyCache: Decoded Token Entropy Guided KV Caching for Diffusion Language Models<br>*Minsoo Cheong; Donghyun Son; Woosang Lim; Sungjoo Yoo*<br>[paper](https://arxiv.org/abs/2603.18489) · [code](https://github.com/mscheong01/EntropyCache) · `cs.CL` | adjacent<br>diffusion LLM | token | direct reuse / error/sensitivity-aware | unspecified |
+| 2026-03-06<br>2026-06-01 | **WorldCache** — WorldCache: Accelerating World Models for Free via Heterogeneous Token Caching<br>*Weilun Feng; Guoxin Fan; Haotong Qin; Mingqiang Wu et al.*<br>[paper](https://arxiv.org/abs/2603.06331) · [code](https://github.com/FofGofx/WorldCache) · `cs.CV` | adjacent<br>world model | token | direct reuse / unspecified | unspecified |
+| 2026-03-05<br>same version | **FEBCache** — Frequency-Aware Error-Bounded Caching for Accelerating Diffusion Transformers<br>*Guandong Li*<br>[paper](https://arxiv.org/abs/2603.05315) · `cs.CV` | core<br>image | unspecified | direct reuse / error/sensitivity-aware;frequency-aware | unspecified |
+| 2026-02-27<br>same version | **SenCache** — SenCache: Accelerating Diffusion Model Inference via Sensitivity-Aware Caching<br>*Yasaman Haghighi; Alexandre Alahi*<br>[paper](https://arxiv.org/abs/2602.24208) · `cs.CV` | core<br>image | unspecified | direct reuse / error/sensitivity-aware | unspecified |
+| 2026-02-23<br>same version | **RFC** — Relational Feature Caching for Accelerating Diffusion Transformers<br>*Byunggwan Son; Jeimin Jeon; Jeongwoo Choi; Bumsub Ham*<br>[paper](https://arxiv.org/abs/2602.19506) · `cs.CV` | core<br>image | feature | direct reuse / similarity/geometry-aware | unspecified |
+| 2026-02-22<br>2026-03-24 | **SeaCache** — SeaCache: Spectral-Evolution-Aware Cache for Accelerating Diffusion Models<br>*Jiwoo Chung; Sangeek Hyun; MinKyu Lee; Byeongju Han et al.*<br>[paper](https://arxiv.org/abs/2602.18993) · `cs.CV` | core<br>image | unspecified | direct reuse / frequency-aware | unspecified |
+| 2026-02-18<br>same version | **CHAI** — CHAI: CacHe Attention Inference for text2video<br>*Joel Mathew Cherian; Ashutosh Muralidhara Bharadwaj; Vima Gupta; Anand Padmanabha Iyer*<br>[paper](https://arxiv.org/abs/2602.16132) · `cs.CV` | core<br>video | unspecified | direct reuse / unspecified | unspecified |
+| 2026-02-13<br>2026-05-08 | **AdaCorrection** — AdaCorrection: Adaptive Offset Cache Correction for Accurate Diffusion Transformers<br>*Dong Liu; Yanxuan Yu; Ben Lengerich; Ying Nian Wu*<br>[paper](https://arxiv.org/abs/2602.13357) · `cs.CV` | core<br>image | unspecified | calibration/correction;direct reuse / adaptive | unspecified |
+| 2026-02-11<br>same version | **FlowCache** — Flow caching for autoregressive video generation<br>*Yuexiao Ma; Xuzhe Zheng; Jing Xu; Xiwei Xu et al.*<br>[paper](https://arxiv.org/abs/2602.10825) · [code](https://github.com/mikeallen39/FlowCache) · `cs.CV` | core<br>video | unspecified | direct reuse / unspecified | unspecified |
+| 2026-02-05<br>2026-07-03 | **FlashBlock** — FlashBlock: Attention Caching for Efficient Long-Context Block Diffusion<br>*Zhuokun Chen; Jianfei Cai; Bohan Zhuang*<br>[paper](https://arxiv.org/abs/2602.05305) · `cs.CV` | adjacent<br>diffusion LLM | attention/KV | direct reuse / unspecified | unspecified |
+| 2026-02-05<br>2026-04-20 | **DisCa** — DisCa: Accelerating Video Diffusion Transformers with Distillation-Compatible Learnable Feature Caching<br>*Chang Zou; Changlin Li; Yang Li; Patrol Li et al.*<br>[paper](https://arxiv.org/abs/2602.05449) · [code](https://github.com/Tencent-Hunyuan/DisCa) · `cs.CV` | core<br>video | feature | learned approximation;direct reuse / unspecified | distillation-compatible |
+| 2026-02-03<br>2026-05-05 | **Quant VideoGen** — Quant VideoGen: Auto-Regressive Long Video Generation via 2-Bit KV-Cache Quantization<br>*Haocheng Xi; Shuo Yang; Yilong Zhao; Muyang Li et al.*<br>[paper](https://arxiv.org/abs/2602.02958) · [code](https://github.com/svg-project/Quant-VideoGen) · `cs.LG` | core<br>video | attention/KV | compression;direct reuse / unspecified | unspecified |
+| 2026-02-02<br>2026-06-12 | **—** — Fast Autoregressive Video Diffusion and World Models with Temporal Cache Compression and Sparse Attention<br>*Dvir Samuel; Issar Tzachor; Matan Levy; Michael Green et al.*<br>[paper](https://arxiv.org/abs/2602.01801) · `cs.CV` | adjacent<br>video;world model | unspecified | compression;direct reuse / unspecified | unspecified |
+| 2026-01-30<br>2026-05-23 | **SPA-Cache** — SPA-Cache: Singular Proxies for Adaptive Caching in Diffusion Language Models<br>*Wenhao Sun; Rong-Cheng Tu; Yifu Ding; Zhao Jin et al.*<br>[paper](https://arxiv.org/abs/2602.02544) · `cs.LG` | adjacent<br>diffusion LLM | unspecified | direct reuse / adaptive | unspecified |
+| 2026-01-29<br>2026-02-04 | **—** — Past- and Future-Informed KV Cache Policy with Salience Estimation in Autoregressive Video Diffusion<br>*Hanmo Chen; Chenghao Xu; Xu Yang; Xuan Chen et al.*<br>[paper](https://arxiv.org/abs/2601.21896) · `cs.CV` | adjacent<br>video;policy | attention/KV | direct reuse / error/sensitivity-aware | unspecified |
+| 2026-01-28<br>2026-02-01 | **Window-Diffusion** — Window-Diffusion: Accelerating Diffusion Language Model Inference with Windowed Token Pruning and Caching<br>*Fengrui Zuo; Zhiwei Ke; Yiming Liu; Wenqi Lou et al.*<br>[paper](https://arxiv.org/abs/2601.20332) · [code](https://github.com/vhicrgit/Window-Diffusion) · `cs.LG` | adjacent<br>diffusion LLM | token | direct reuse / unspecified | unspecified |
+| 2026-01-12<br>same version | **SubspaceCache** — Forecast the Principal, Stabilize the Residual: Subspace-Aware Feature Caching for Efficient Diffusion Transformers<br>*Guantao Chen; Shikang Zheng; Yuqi Lin; Linfeng Zhang*<br>[paper](https://arxiv.org/abs/2601.07396) · `cs.CV` | core<br>image | feature | forecasting;direct reuse / unspecified | unspecified |
+| 2026-01-06<br>same version | **RadioDiff-Flux** — RadioDiff-Flux: Efficient Radio Map Construction via Generative Denoise Diffusion Model Trajectory Midpoint Reuse<br>*Xiucheng Wang; Peilin Zheng; Honggang Jia; Nan Cheng et al.*<br>[paper](https://arxiv.org/abs/2601.02790) · `cs.LG` | adjacent<br>scientific/motion | step | direct reuse / unspecified | unspecified |
 
 ### 2025
 
-- **[25] Fastest HunyuanVideo Inference with Context Parallelism and First Block Cache on NVIDIA L20 GPUs**, arXiv 2025.
+| Submitted / revised | Method, paper, and authors | Track / scope | Cache unit | Reuse / policy | Training |
+|---|---|---|---|---|---|
+| 2025-12-30<br>same version | **CorGi** — CorGi: Contribution-Guided Block-Wise Interval Caching for Training-Free Acceleration of Diffusion Transformers<br>*Yonglak Son; Suhyeok Kim; Seungryong Kim; Young Geun Kim*<br>[paper](https://arxiv.org/abs/2512.24195) · `cs.CV` | core<br>image | block/layer | direct reuse / unspecified | training-free |
+| 2025-12-19<br>2026-02-13 | **ProCache** — ProCache: Constraint-Aware Feature Caching with Selective Computation for Diffusion Transformer Acceleration<br>*Fanpu Cao; Yaofo Chen; Zeng You; Wei Luo*<br>[paper](https://arxiv.org/abs/2512.17298) · `cs.CV` | core<br>image | feature | direct reuse / unspecified | unspecified |
+| 2025-12-14<br>same version | **ESC** — No Cache Left Idle: Accelerating diffusion model via Extreme-slimming Caching<br>*Tingyan Wen; Haoyu Li; Yihuang Chen; Xing Zhou et al.*<br>[paper](https://arxiv.org/abs/2512.12604) · `cs.CV` | core<br>image | unspecified | direct reuse / unspecified | unspecified |
+| 2025-12-12<br>2026-01-29 | **REST** — REST: Diffusion-based Real-time End-to-end Streaming Talking Head Generation via ID-Context Caching and Asynchronous Streaming Distillation<br>*Haotian Wang; Yuzhe Weng; Jun Du; Haoran Xu et al.*<br>[paper](https://arxiv.org/abs/2512.11229) · `cs.CV` | core<br>video | unspecified | learned approximation;direct reuse / unspecified | learned |
+| 2025-11-29<br>same version | **InvarDiff** — InvarDiff: Cross-Scale Invariance Caching for Accelerated Diffusion Models<br>*Zihao Wu*<br>[paper](https://arxiv.org/abs/2512.05134) · `cs.CV` | core<br>image | unspecified | direct reuse / unspecified | unspecified |
+| 2025-10-31<br>same version | **H2-Cache** — H2-Cache: A Novel Hierarchical Dual-Stage Cache for High-Performance Acceleration of Generative Diffusion Models<br>*Mingyu Sung; Il-Min Kim; Sangseok Yun; Jae-Mo Kang*<br>[paper](https://arxiv.org/abs/2510.27171) · [code](https://github.com/Bluear7878/H2-cache-A-Hierarchical-Dual-Stage-Cache) · `cs.CV` | core<br>image | unspecified | direct reuse / unspecified | unspecified |
+| 2025-10-30<br>2025-12-11 | **LeMiCa** — LeMiCa: Lexicographic Minimax Path Caching for Efficient Diffusion-Based Video Generation<br>*Huanlin Gao; Ping Chen; Fuyuan Shi; Chao Tan et al.*<br>[paper](https://arxiv.org/abs/2511.00090) · [code](https://github.com/UnicomAI/LeMiCa) · `cs.CV` | core<br>video | unspecified | direct reuse / unspecified | unspecified |
+| 2025-10-22<br>2025-11-01 | **—** — A Survey on Cache Methods in Diffusion Models: Toward Efficient Multi-Modal Generation<br>*Jiacheng Liu; Xinyu Wang; Yuqi Lin; Zhikai Wang et al.*<br>[paper](https://arxiv.org/abs/2510.19755) · `cs.LG` | survey/analysis<br>image | unspecified | direct reuse / unspecified | unspecified |
+| 2025-10-16<br>2025-12-28 | **—** — Attention Is All You Need for KV Cache in Diffusion LLMs<br>*Quan Nguyen-Tri; Mukul Ranjan; Zhiqiang Shen*<br>[paper](https://arxiv.org/abs/2510.14973) · `cs.CL` | adjacent<br>diffusion LLM | attention/KV | direct reuse / unspecified | unspecified |
+| 2025-10-10<br>same version | **Mask Tokens as Prophet** — Mask Tokens as Prophet: Fine-Grained Cache Eviction for Efficient dLLM Inference<br>*Jianuo Huang; Yaojie Zhang; Yicun Yang; Benhao Huang et al.*<br>[paper](https://arxiv.org/abs/2510.09309) · [code](https://github.com/jianuo-huang/MaskKV) · `cs.CL` | adjacent<br>diffusion LLM | token | direct reuse / unspecified | unspecified |
+| 2025-10-09<br>same version | **FreqCa** — FreqCa: Accelerating Diffusion Models via Frequency-Aware Caching<br>*Jiacheng Liu; Peiliang Cai; Qinming Zhou; Yuqi Lin et al.*<br>[paper](https://arxiv.org/abs/2510.08669) · `cs.LG` | core<br>image | unspecified | direct reuse / frequency-aware | unspecified |
+| 2025-10-06<br>2026-06-22 | **—** — Predictive Feature Caching for Training-free Acceleration of Molecular Geometry Generation<br>*Johanna Sommer; John Rachwan; Nils Fleischmann; Stephan Günnemann et al.*<br>[paper](https://arxiv.org/abs/2510.04646) · `cs.LG` | adjacent<br>scientific/motion | feature | forecasting;direct reuse / unspecified | training-free |
+| 2025-10-05<br>same version | **HyCa** — Let Features Decide Their Own Solvers: Hybrid Feature Caching for Diffusion Transformers<br>*Shikang Zheng; Guantao Chen; Qinming Zhou; Yuqi Lin et al.*<br>[paper](https://arxiv.org/abs/2510.04188) · `cs.CV` | core<br>image | feature | direct reuse / unspecified | unspecified |
+| 2025-09-27<br>2026-02-16 | **d2Cache** — d$^2$Cache: Accelerating Diffusion-Based LLMs via Dual Adaptive Caching<br>*Yuchu Jiang; Yue Cai; Xiangzhong Luo; Jiale Fu et al.*<br>[paper](https://arxiv.org/abs/2509.23094) · [code](https://github.com/Kamichanw/d2Cache) · `cs.CL` | adjacent<br>diffusion LLM | unspecified | direct reuse / adaptive | unspecified |
+| 2025-09-17<br>2025-11-22 | **SpecDiff** — SpecDiff: Accelerating Diffusion Model Inference with Self-Speculation<br>*Jiayi Pan; Jiaming Xu; Yongkang Zhou; Guohao Dai*<br>[paper](https://arxiv.org/abs/2509.13848) · `cs.CV` | core<br>image | unspecified | unspecified / unspecified | unspecified |
+| 2025-09-17<br>2026-02-28 | **BWCache** — BWCache: Accelerating Video Diffusion Transformers through Block-Wise Caching<br>*Hanshuai Cui; Zhiqing Tang; Zhifei Xu; Zhi Yao et al.*<br>[paper](https://arxiv.org/abs/2509.13789) · `cs.CV` | core<br>video | block/layer | direct reuse / unspecified | unspecified |
+| 2025-09-15<br>same version | **SpeCa** — SpeCa: Accelerating Diffusion Transformers with Speculative Feature Caching<br>*Jiacheng Liu; Chang Zou; Yuanhuiyi Lyu; Fei Ren et al.*<br>[paper](https://arxiv.org/abs/2509.11628) · [code](https://github.com/Shenyi-Z/Cache4Diffusion) · [DOI](https://doi.org/10.1145/3746027.3755331) · `cs.LG` | core<br>image | feature | direct reuse / unspecified | unspecified |
+| 2025-09-12<br>same version | **—** — Compute Only 16 Tokens in One Timestep: Accelerating Diffusion Transformers with Cluster-Driven Feature Caching<br>*Zhixin Zheng; Xinyu Wang; Chang Zou; Shaobo Wang et al.*<br>[paper](https://arxiv.org/abs/2509.10312) · [code](https://github.com/Shenyi-Z/Cache4Diffusion) · `cs.CV` | core<br>image | token;feature;step | direct reuse / similarity/geometry-aware | unspecified |
+| 2025-09-11<br>same version | **DiTReducio** — DiTReducio: A Training-Free Acceleration for DiT-Based TTS via Progressive Calibration<br>*Yanru Huo; Ziyue Jiang; Zuoli Tang; Qingyang Hong et al.*<br>[paper](https://arxiv.org/abs/2509.09748) · `cs.SD` | adjacent<br>audio | unspecified | calibration/correction / unspecified | training-free |
+| 2025-09-10<br>same version | **TTS Layer Cache** — Accelerating Diffusion Transformer-Based Text-to-Speech with Transformer Layer Caching<br>*Siratish Sakpiboonchit*<br>[paper](https://arxiv.org/abs/2509.08696) · `eess.AS` | adjacent<br>audio | block/layer | direct reuse / unspecified | unspecified |
+| 2025-08-28<br>same version | **—** — Reusing Computation in Text-to-Image Diffusion for Efficient Generation of Image Sets<br>*Dale Decatur; Thibault Groueix; Wang Yifan; Rana Hanocka et al.*<br>[paper](https://arxiv.org/abs/2508.21032) · `cs.CV` | core<br>image | unspecified | unspecified / unspecified | unspecified |
+| 2025-08-28<br>2026-05-25 | **—** — Attacks on Approximate Caches in Text-to-Image Diffusion Models<br>*Desen Sun; Shuncheng Jie; Sihang Liu*<br>[paper](https://arxiv.org/abs/2508.20424) · `cs.CR` | survey/analysis<br>image | unspecified | direct reuse / unspecified | unspecified |
+| 2025-08-27<br>2026-02-10 | **ERTACache** — ERTACache: Error Rectification and Timesteps Adjustment for Efficient Diffusion<br>*Xurui Peng; Chenqian Yan; Hong Liu; Rui Ma et al.*<br>[paper](https://arxiv.org/abs/2508.21091) · [code](https://github.com/bytedance/ERTACache) · `cs.CV` | core<br>image | step | calibration/correction;direct reuse / error/sensitivity-aware | unspecified |
+| 2025-08-25<br>2026-01-19 | **LightningCP** — Lightning Fast Caching-based Parallel Denoising Prediction for Accelerating Talking Head Generation<br>*Jianzhi Long; Wenhao Sun; Rongcheng Tu; Dacheng Tao*<br>[paper](https://arxiv.org/abs/2509.00052) · `cs.GR` | core<br>video | model output | direct reuse / system-aware | unspecified |
+| 2025-08-25<br>2026-05-14 | **HERO** — HERO: Hierarchical Extrapolation and Refresh for Efficient World Models<br>*Quanjian Song; Xinyu Wang; Donghao Zhou; Jingyu Lin et al.*<br>[paper](https://arxiv.org/abs/2508.17588) · `cs.CV` | adjacent<br>world model | unspecified | forecasting / unspecified | unspecified |
+| 2025-08-24<br>2025-10-02 | **DiCache** — DiCache: Let Diffusion Model Determine Its Own Cache<br>*Jiazi Bu; Pengyang Ling; Yujie Zhou; Yibin Wang et al.*<br>[paper](https://arxiv.org/abs/2508.17356) · [code](https://github.com/Bujiazi/DiCache) · `cs.CV` | core<br>image | unspecified | direct reuse / unspecified | unspecified |
+| 2025-08-23<br>2026-01-26 | **HiCache** — HiCache: A Plug-in Scaled-Hermite Upgrade for Taylor-Style Cache-then-Forecast Diffusion Acceleration<br>*Liang Feng; Shikang Zheng; Jiacheng Liu; Yuqi Lin et al.*<br>[paper](https://arxiv.org/abs/2508.16984) · [code](https://github.com/fenglang918/HiCache) · `cs.CV` | core<br>image | unspecified | forecasting;direct reuse / unspecified | unspecified |
+| 2025-08-22<br>2025-08-25 | **OmniCache** — OmniCache: A Trajectory-Oriented Global Perspective on Training-Free Cache Reuse for Diffusion Transformer Models<br>*Huanpeng Chu; Wei Wu; Guanyu Fen; Yutao Zhang*<br>[paper](https://arxiv.org/abs/2508.16212) · `cs.CV` | core<br>image | unspecified | direct reuse / unspecified | training-free |
+| 2025-08-22<br>same version | **Forecast then Calibrate** — Forecast then Calibrate: Feature Caching as ODE for Efficient Diffusion Transformers<br>*Shikang Zheng; Liang Feng; Xinyu Wang; Qinming Zhou et al.*<br>[paper](https://arxiv.org/abs/2508.16211) · [code](https://github.com/Shenyi-Z/Cache4Diffusion) · `cs.CV` | core<br>image | feature | forecasting;calibration/correction;direct reuse / unspecified | unspecified |
+| 2025-08-18<br>2026-02-26 | **MixCache** — Adaptive Hybrid Caching for Efficient Text-to-Video Diffusion Model Acceleration<br>*Yuanxin Wei; Lansong Diao; Bujiao Chen; Shenggan Cheng et al.*<br>[paper](https://arxiv.org/abs/2508.12691) · `cs.GR` | core<br>video | unspecified | direct reuse / adaptive | unspecified |
+| 2025-08-12<br>same version | **TaoCache** — TaoCache: Structure-Maintained Video Generation Acceleration<br>*Zhentao Fan; Zongzuo Wang; Weiwei Zhang*<br>[paper](https://arxiv.org/abs/2508.08978) · `cs.CV` | core<br>video | unspecified | direct reuse / unspecified | unspecified |
+| 2025-08-04<br>2025-11-05 | **Sparse-dLLM** — Sparse-dLLM: Accelerating Diffusion LLMs with Dynamic Cache Eviction<br>*Yuerong Song; Xiaoran Liu; Ruixiao Li; Zhigeng Liu et al.*<br>[paper](https://arxiv.org/abs/2508.02558) · [code](https://github.com/OpenMOSS/Sparse-dLLM) · `cs.CL` | adjacent<br>diffusion LLM | unspecified | direct reuse / adaptive | unspecified |
+| 2025-08-01<br>2026-01-07 | **Sortblock** — Sortblock: Similarity-Aware Feature Reuse for Diffusion Model<br>*Hanqi Chen; Xu Zhang; Xiaoliu Guan; Lielin Jiang et al.*<br>[paper](https://arxiv.org/abs/2508.00412) · `cs.CV` | core<br>image | feature | direct reuse / similarity/geometry-aware | unspecified |
+| 2025-07-03<br>same version | **Less is Enough** — Less is Enough: Training-Free Video Diffusion Acceleration via Runtime-Adaptive Caching<br>*Xin Zhou; Dingkang Liang; Kaijin Chen; Tianrui Feng et al.*<br>[paper](https://arxiv.org/abs/2507.02860) · [code](https://github.com/H-EmbodVis/EasyCache) · `cs.CV` | core<br>video | unspecified | direct reuse / adaptive | training-free |
+| 2025-06-18<br>2026-03-02 | **ECAD** — Evolutionary Caching to Accelerate Your Off-the-Shelf Diffusion Model<br>*Anirud Aggarwal; Abhinav Shrivastava; Matthew Gwilliam*<br>[paper](https://arxiv.org/abs/2506.15682) · [code](https://github.com/aniaggarwal/ecad) · `cs.CV` | core<br>image | unspecified | direct reuse / budget/search | unspecified |
+| 2025-06-16<br>2026-05-13 | **BACache** — Block-wise Adaptive Caching for Accelerating Diffusion Policy<br>*Kangye Ji; Yuan Meng; Hanyun Cui; Ye Li et al.*<br>[paper](https://arxiv.org/abs/2506.13456) · `cs.AI` | adjacent<br>policy | block/layer | direct reuse / adaptive | unspecified |
+| 2025-06-14<br>same version | **ReFrame** — ReFrame: Layer Caching for Accelerated Inference in Real-Time Rendering<br>*Lufei Liu; Tor M. Aamodt*<br>[paper](https://arxiv.org/abs/2506.13814) · `cs.GR` | core<br>image | block/layer | direct reuse / unspecified | unspecified |
+| 2025-06-10<br>2025-11-05 | **MagCache** — MagCache: Fast Video Generation with Magnitude-Aware Cache<br>*Zehong Ma; Longhui Wei; Feng Wang; Shiliang Zhang et al.*<br>[paper](https://arxiv.org/abs/2506.09045) · [code](https://github.com/Zehong-Ma/MagCache) · `cs.CV`<br>Journal ref: In Proceedings of NeurIPS 2025 | core<br>video | unspecified | direct reuse / magnitude-aware | unspecified |
+| 2025-06-03<br>same version | **Chipmunk** — Chipmunk: Training-Free Acceleration of Diffusion Transformers with Dynamic Column-Sparse Deltas<br>*Austin Silveria; Soham V. Govande; Daniel Y. Fu*<br>[paper](https://arxiv.org/abs/2506.03275) · [code](https://github.com/sandyresearch/chipmunk) · `cs.CV` | core<br>image | unspecified | delta reuse / adaptive | training-free |
+| 2025-05-31<br>2025-09-22 | **Foresight** — Foresight: Adaptive Layer Reuse for Accelerated and High-Quality Text-to-Video Generation<br>*Muhammad Adnan; Nithesh Kurella; Akhil Arunkumar; Prashant J. Nair*<br>[paper](https://arxiv.org/abs/2506.00329) · [code](https://github.com/STAR-Laboratory/foresight) · `cs.LG` | core<br>video | block/layer | direct reuse / adaptive | unspecified |
+| 2025-05-28<br>2025-07-03 | **Fast-dLLM** — Fast-dLLM: Training-free Acceleration of Diffusion LLM by Enabling KV Cache and Parallel Decoding<br>*Chengyue Wu; Hao Zhang; Shuchen Xue; Zhijian Liu et al.*<br>[paper](https://arxiv.org/abs/2505.22618) · `cs.CL` | adjacent<br>diffusion LLM | attention/KV | direct reuse / system-aware | training-free |
+| 2025-05-27<br>2025-06-09 | **RainFusion** — RainFusion: Adaptive Video Generation Acceleration via Multi-Dimensional Visual Redundancy<br>*Aiyue Chen; Bin Dong; Jingru Li; Jing Lin et al.*<br>[paper](https://arxiv.org/abs/2505.21036) · `cs.CV` | core<br>video | unspecified | unspecified / adaptive | unspecified |
+| 2025-05-27<br>same version | **InstGenIE** — InstGenIE: Generative Image Editing Made Efficient with Mask-aware Caching and Scheduling<br>*Xiaoxiao Jiang; Suyi Li; Lingyun Yang; Tianyu Feng et al.*<br>[paper](https://arxiv.org/abs/2505.20600) · `cs.DC` | core<br>editing | unspecified | direct reuse / unspecified | unspecified |
+| 2025-05-27<br>2025-10-09 | **FlashDLM** — FlashDLM: Accelerating Diffusion Language Model Inference via Efficient KV Caching and Guided Diffusion<br>*Zhanqiu Hu; Jian Meng; Yash Akhauri; Mohamed S. Abdelfattah et al.*<br>[paper](https://arxiv.org/abs/2505.21467) · `cs.CL` | adjacent<br>diffusion LLM | unspecified | direct reuse / unspecified | unspecified |
+| 2025-05-26<br>2026-03-27 | **FastCache** — FastCache: Fast Caching for Diffusion Transformer Through Learnable Linear Approximation<br>*Dong Liu; Yanxuan Yu; Jiayi Zhang; Yifan Li et al.*<br>[paper](https://arxiv.org/abs/2505.20353) · [code](https://github.com/NoakLiu/FastCache-xDiT) · `cs.LG` | core<br>image | unspecified | learned approximation;direct reuse / unspecified | learned |
+| 2025-05-21<br>same version | **dKV-Cache** — dKV-Cache: The Cache for Diffusion Language Models<br>*Xinyin Ma; Runpeng Yu; Gongfan Fang; Xinchao Wang*<br>[paper](https://arxiv.org/abs/2505.15781) · `cs.CL` | adjacent<br>diffusion LLM | attention/KV | direct reuse / unspecified | unspecified |
+| 2025-05-20<br>2025-10-13 | **—** — Communication-Efficient Diffusion Denoising Parallelization via Reuse-then-Predict Mechanism<br>*Kunyun Wang; Bohan Li; Kai Yu; Minyi Guo et al.*<br>[paper](https://arxiv.org/abs/2505.14741) · `cs.LG` | systems<br>image | unspecified | direct reuse / system-aware | system |
+| 2025-05-19<br>2026-01-30 | **CacheFlow** — CacheFlow: Fast Human Motion Prediction by Cached Normalizing Flow<br>*Takahiro Maeda; Jinkun Cao; Norimichi Ukita; Kris Kitani*<br>[paper](https://arxiv.org/abs/2505.13140) · [code](https://github.com/meaten/CacheFlow) · `cs.CV`<br>Journal ref: Transactions on Machine Learning Research, 2026 | adjacent<br>scientific/motion | unspecified | direct reuse / unspecified | unspecified |
+| 2025-05-17<br>2026-06-06 | **dLLM-Cache** — dLLM-Cache: Accelerating Diffusion Large Language Models with Adaptive Caching<br>*Zhiyuan Liu; Yicun Yang; Yaojie Zhang; Junjie Chen et al.*<br>[paper](https://arxiv.org/abs/2506.06295) · [code](https://github.com/maomaocun/dLLM-cache) · `cs.LG` | adjacent<br>diffusion LLM | unspecified | direct reuse / adaptive | unspecified |
+| 2025-05-09<br>same version | **ICC** — Accelerating Diffusion Transformer via Increment-Calibrated Caching with Channel-Aware Singular Value Decomposition<br>*Zhiyuan Chen; Keyi Li; Yifan Jia; Le Ye et al.*<br>[paper](https://arxiv.org/abs/2505.05829) · [code](https://github.com/ccccczzy/icc) · `cs.CV` | core<br>image | unspecified | calibration/correction;delta reuse;direct reuse / unspecified | unspecified |
+| 2025-04-13<br>same version | **AB-Cache** — AB-Cache: Training-Free Acceleration of Diffusion Models via Adams-Bashforth Cached Feature Reuse<br>*Zichao Yu; Zhen Zou; Guojiang Shao; Chengwei Zhang et al.*<br>[paper](https://arxiv.org/abs/2504.10540) · `stat.ML` | core<br>image | feature | direct reuse / unspecified | training-free |
+| 2025-04-04<br>2025-07-26 | **ProfilingDiT** — Model Reveals What to Cache: Profiling-Based Feature Reuse for Video Diffusion Models<br>*Xuran Ma; Yexin Liu; Yaofu Liu; Xianfeng Wu et al.*<br>[paper](https://arxiv.org/abs/2504.03140) · [code](https://github.com/GeekGuru123/ProfilingDiT) · `cs.CV` | core<br>video | feature | direct reuse / unspecified | unspecified |
+| 2025-03-20<br>same version | **BlockDance** — BlockDance: Reuse Structurally Similar Spatio-Temporal Features to Accelerate Diffusion Transformers<br>*Hui Zhang; Tingwei Gao; Jie Shao; Zuxuan Wu*<br>[paper](https://arxiv.org/abs/2503.15927) · `cs.CV` | core<br>image | feature | direct reuse / unspecified | unspecified |
+| 2025-03-15<br>2025-08-02 | **MoDM** — MoDM: Efficient Serving for Image Generation via Mixture-of-Diffusion Models<br>*Yuchen Xia; Divyam Sharma; Yichao Yuan; Souvik Kundu et al.*<br>[paper](https://arxiv.org/abs/2503.11972) · [code](https://github.com/stsxxx/MoDM) · `cs.DC` | systems<br>image | unspecified | unspecified / system-aware | system |
+| 2025-03-10<br>2025-08-11 | **From Reusing to Forecasting** — From Reusing to Forecasting: Accelerating Diffusion Models with TaylorSeers<br>*Jiacheng Liu; Chang Zou; Yuanhuiyi Lyu; Junjie Chen et al.*<br>[paper](https://arxiv.org/abs/2503.06923) · [code](https://github.com/Shenyi-Z/TaylorSeer) · `cs.CV` | core<br>image | unspecified | forecasting / unspecified | unspecified |
+| 2025-03-10<br>2025-10-06 | **FEB-Cache** — FEB-Cache: Frequency-Guided Exposure Bias Reduction for Enhancing Diffusion Transformer Caching<br>*Zhen Zou; Feng Zhao*<br>[paper](https://arxiv.org/abs/2503.07120) · [code](https://github.com/aSleepyTree/EB-Cache) · `cs.CV` | core<br>image | unspecified | direct reuse / frequency-aware | unspecified |
+| 2025-03-09<br>same version | **QuantCache** — QuantCache: Adaptive Importance-Guided Quantization with Hierarchical Latent and Layer Caching for Video Generation<br>*Junyi Wu; Zhiteng Li; Zheng Hui; Yulun Zhang et al.*<br>[paper](https://arxiv.org/abs/2503.06545) · [code](https://github.com/JunyiWuCode/QuantCache) · `cs.CV` | core<br>video | block/layer;latent | compression;direct reuse / adaptive | unspecified |
+| 2025-03-07<br>2025-07-18 | **GOC** — Accelerating Diffusion Transformer via Gradient-Optimized Cache<br>*Junxiang Qiu; Lin Liu; Shuo Wang; Jinda Lu et al.*<br>[paper](https://arxiv.org/abs/2503.05156) · [code](https://github.com/qiujx0520/GOC_ICCV2025.git) · `cs.CV`<br>Journal ref: ICCV 2025 | core<br>image | unspecified | direct reuse / unspecified | unspecified |
+| 2025-03-04<br>same version | **Q&C** — Q&C: When Quantization Meets Cache in Efficient Image Generation<br>*Xin Ding; Xin Li; Haotong Qin; Zhibo Chen*<br>[paper](https://arxiv.org/abs/2503.02508) · [code](https://github.com/xinding-sys/Quant-Cache) · `cs.CV` | core<br>image | unspecified | compression;direct reuse / unspecified | unspecified |
+| 2025-03-03<br>same version | **CacheQuant** — CacheQuant: Comprehensively Accelerated Diffusion Models<br>*Xuewen Liu; Zhikai Li; Qingyi Gu*<br>[paper](https://arxiv.org/abs/2503.01323) · [code](https://github.com/BienLuky/CacheQuant) · `cs.CV` | core<br>image | unspecified | direct reuse / unspecified | unspecified |
+| 2025-02-06<br>same version | **UniCP** — UniCP: A Unified Caching and Pruning Framework for Efficient Video Generation<br>*Wenzhang Sun; Qirui Hou; Donglin Di; Jiahui Yang et al.*<br>[paper](https://arxiv.org/abs/2502.04393) · `cs.CV` | core<br>video | unspecified | direct reuse / unspecified | unspecified |
+| 2025-01-31<br>2025-07-18 | **EOC** — Accelerating Diffusion Transformer via Error-Optimized Cache<br>*Junxiang Qiu; Shuo Wang; Jinda Lu; Lin Liu et al.*<br>[paper](https://arxiv.org/abs/2501.19243) · [code](https://github.com/qiujx0520/EOC_MM2025.git) · `cs.CV`<br>Journal ref: ACM MM 2025 | core<br>image | unspecified | direct reuse / error/sensitivity-aware | unspecified |
+| 2025-01-01<br>same version | **—** — Cached Adaptive Token Merging: Dynamic Token Reduction and Redundant Computation Elimination in Diffusion Model<br>*Omid Saghatchian; Atiyeh Gh. Moghadam; Ahmad Nickabadi*<br>[paper](https://arxiv.org/abs/2501.00946) · `cs.CV` | core<br>image | token | direct reuse / adaptive | unspecified |
+
+### 2024
+
+| Submitted / revised | Method, paper, and authors | Track / scope | Cache unit | Reuse / policy | Training |
+|---|---|---|---|---|---|
+| 2024-12-31<br>same version | **—** — Token Pruning for Caching Better: 9 Times Acceleration on Stable Diffusion for Free<br>*Evelyn Zhang; Bang Xiao; Jiayi Tang; Qianli Ma et al.*<br>[paper](https://arxiv.org/abs/2501.00375) · `cs.CV` | core<br>image | token | direct reuse / unspecified | unspecified |
+| 2024-12-25<br>2025-11-18 | **DuCa** — Rethinking Token-wise Feature Caching: Accelerating Diffusion Transformers with Dual Feature Caching<br>*Chang Zou; Evelyn Zhang; Runlin Guo; Haohang Xu et al.*<br>[paper](https://arxiv.org/abs/2412.18911) · [code](https://github.com/Shenyi-Z/DuCa) · `cs.LG` | core<br>image | token;feature | direct reuse / unspecified | unspecified |
+| 2024-12-18<br>same version | **FlexCache** — FlexCache: Flexible Approximate Cache System for Video Diffusion<br>*Desen Sun; Henry Tian; Tim Lu; Sihang Liu*<br>[paper](https://arxiv.org/abs/2501.04012) · `cs.MM` | core<br>video | unspecified | direct reuse / system-aware | system |
+| 2024-12-17<br>2025-03-21 | **LazyDiT** — LazyDiT: Lazy Learning for the Acceleration of Diffusion Transformers<br>*Xuan Shen; Zhao Song; Yufa Zhou; Bo Chen et al.*<br>[paper](https://arxiv.org/abs/2412.12444) · [code](https://github.com/shawnricecake/lazydit) · `cs.LG` | core<br>image | unspecified | unspecified / unspecified | unspecified |
+| 2024-11-28<br>2025-03-18 | **Timestep Embedding Tells** — Timestep Embedding Tells: It's Time to Cache for Video Diffusion Model<br>*Feng Liu; Shiwei Zhang; Xiaofeng Wang; Yujie Wei et al.*<br>[paper](https://arxiv.org/abs/2411.19108) · [code](https://github.com/LiewFeng/TeaCache) · `cs.CV` | core<br>video | step | direct reuse / unspecified | unspecified |
+| 2024-11-26<br>2026-02-07 | **SkipCache** — Towards Stabilized and Efficient Diffusion Transformers through Long-Skip-Connections with Spectral Constraints<br>*Guanjie Chen; Xinyu Zhao; Yucheng Zhou; Xiaoye Qu et al.*<br>[paper](https://arxiv.org/abs/2411.17616) · [code](https://github.com/OpenSparseLLMs/Skip-DiT) · `cs.CV` | core<br>image | unspecified | direct reuse / frequency-aware | unspecified |
+| 2024-11-25<br>2025-05-21 | **Ca2-VDM** — Ca2-VDM: Efficient Autoregressive Video Diffusion Model with Causal Generation and Cache Sharing<br>*Kaifeng Gao; Jiaxin Shi; Hanwang Zhang; Chunping Wang et al.*<br>[paper](https://arxiv.org/abs/2411.16375) · [code](https://github.com/Dawn-LX/CausalCache-VDM) · `cs.CV` | core<br>video | unspecified | direct reuse / unspecified | unspecified |
+| 2024-11-15<br>2025-05-21 | **SmoothCache** — SmoothCache: A Universal Inference Acceleration Technique for Diffusion Transformers<br>*Joseph Liu; Joshua Geddes; Ziyu Guo; Haomiao Jiang et al.*<br>[paper](https://arxiv.org/abs/2411.10510) · [code](https://github.com/Roblox/SmoothCache) · `cs.LG` | core<br>image | unspecified | direct reuse / unspecified | unspecified |
+| 2024-10-25<br>2025-03-12 | **FasterCache** — FasterCache: Training-Free Video Diffusion Model Acceleration with High Quality<br>*Zhengyao Lv; Chenyang Si; Junhao Song; Zhenyu Yang et al.*<br>[paper](https://arxiv.org/abs/2410.19355) · [code](https://github.com/Vchitect/FasterCache) · `cs.CV` | core<br>video | unspecified | direct reuse / unspecified | training-free |
+| 2024-10-05<br>2025-02-19 | **ToCa** — Accelerating Diffusion Transformers with Token-wise Feature Caching<br>*Chang Zou; Xuyang Liu; Ting Liu; Siteng Huang et al.*<br>[paper](https://arxiv.org/abs/2410.05317) · [code](https://github.com/Shenyi-Z/ToCa) · `cs.LG` | core<br>image | token;feature | direct reuse / unspecified | unspecified |
+| 2024-10-02<br>2025-05-31 | **HarmoniCa** — HarmoniCa: Harmonizing Training and Inference for Better Feature Caching in Diffusion Transformer Acceleration<br>*Yushi Huang; Zining Wang; Ruihao Gong; Jing Liu et al.*<br>[paper](https://arxiv.org/abs/2410.01723) · [code](https://github.com/ModelTC/HarmoniCa) · `cs.CV` | core<br>image | feature | direct reuse / unspecified | unspecified |
+| 2024-09-27<br>2026-01-27 | **TokenCache** — Token Caching for Diffusion Transformer Acceleration<br>*Jinming Lou; Wenyang Luo; Yufan Liu; Bing Li et al.*<br>[paper](https://arxiv.org/abs/2409.18523) · `cs.LG` | core<br>image | token | direct reuse / unspecified | unspecified |
+| 2024-08-22<br>2025-02-27 | **PAB** — Real-Time Video Generation with Pyramid Attention Broadcast<br>*Xuanlei Zhao; Xiaolong Jin; Kai Wang; Yang You*<br>[paper](https://arxiv.org/abs/2408.12588) · [code](https://github.com/NUS-HPC-AI-Lab/OpenDiT) · `cs.CV` | core<br>video | attention/KV | direct reuse / unspecified | unspecified |
+| 2024-07-27<br>same version | **VCUT** — Faster Image2Video Generation: A Closer Look at CLIP Image Embedding's Impact on Spatio-Temporal Cross-Attentions<br>*Ashkan Taghipour; Morteza Ghahremani; Mohammed Bennamoun; Aref Miri Rekavandi et al.*<br>[paper](https://arxiv.org/abs/2407.19205) · `cs.CV` | core<br>video | attention/KV | unspecified / unspecified | unspecified |
+| 2024-07-01<br>same version | **FORA** — FORA: Fast-Forward Caching in Diffusion Transformer Acceleration<br>*Pratheba Selvaraju; Tianyu Ding; Tianyi Chen; Ilya Zharkov et al.*<br>[paper](https://arxiv.org/abs/2407.01425) · [code](https://github.com/prathebaselva/FORA) · `cs.CV` | core<br>image | unspecified | direct reuse / unspecified | unspecified |
+| 2024-06-12<br>2024-10-18 | **DiTFastAttn** — DiTFastAttn: Attention Compression for Diffusion Transformer Models<br>*Zhihang Yuan; Hanling Zhang; Pu Lu; Xuefei Ning et al.*<br>[paper](https://arxiv.org/abs/2406.08552) · [code](https://github.com/thu-nics/DiTFastAttn) · `cs.CV` | core<br>image | unspecified | compression / unspecified | unspecified |
+| 2024-06-03<br>2024-11-16 | **Learning-to-Cache** — Learning-to-Cache: Accelerating Diffusion Transformer via Layer Caching<br>*Xinyin Ma; Gongfan Fang; Michael Bi Mi; Xinchao Wang*<br>[paper](https://arxiv.org/abs/2406.01733) · [code](https://github.com/horseee/learning-to-cache) · `cs.LG` | core<br>image | block/layer | learned approximation;direct reuse / unspecified | learned |
+| 2024-06-03<br>same version | **Δ-DiT** — $Δ$-DiT: A Training-Free Acceleration Method Tailored for Diffusion Transformers<br>*Pengtao Chen; Mingzhu Shen; Peng Ye; Jianjian Cao et al.*<br>[paper](https://arxiv.org/abs/2406.01125) · `cs.CV` | core<br>image | unspecified | unspecified / unspecified | training-free |
+| 2024-04-03<br>2025-02-26 | **T-GATE** — Faster Diffusion via Temporal Attention Decomposition<br>*Haozhe Liu; Wentian Zhang; Jinheng Xie; Francesco Faccio et al.*<br>[paper](https://arxiv.org/abs/2404.02747) · [code](https://github.com/HaozheLiu-ST/T-GATE) · `cs.CV` | core<br>image | unspecified | unspecified / unspecified | unspecified |
+
+### 2023
+
+| Submitted / revised | Method, paper, and authors | Track / scope | Cache unit | Reuse / policy | Training |
+|---|---|---|---|---|---|
+| 2023-12-15<br>2024-10-15 | **FasterDiffusion** — Faster Diffusion: Rethinking the Role of the Encoder for Diffusion Model Inference<br>*Senmao Li; Taihang Hu; Joost van de Weijer; Fahad Shahbaz Khan et al.*<br>[paper](https://arxiv.org/abs/2312.09608) · [code](https://github.com/hutaiHang/Faster-Diffusion) · `cs.CV` | core<br>image | unspecified | unspecified / unspecified | unspecified |
+| 2023-12-07<br>same version | **Approximate Caching** — Approximate Caching for Efficiently Serving Diffusion Models<br>*Shubham Agarwal; Subrata Mitra; Sarthak Chakraborty; Srikrishna Karanam et al.*<br>[paper](https://arxiv.org/abs/2312.04429) · `cs.CV` | systems<br>image | unspecified | direct reuse / system-aware | system |
+| 2023-12-06<br>2024-09-02 | **FRDiff** — FRDiff : Feature Reuse for Universal Training-free Acceleration of Diffusion Models<br>*Junhyuk So; Jungwon Lee; Eunhyeok Park*<br>[paper](https://arxiv.org/abs/2312.03517) · [code](https://github.com/Jungwon-Lee/FRDiff) · `cs.CV` | core<br>image | feature | direct reuse / unspecified | training-free |
+| 2023-12-06<br>2024-01-12 | **Block Caching** — Cache Me if You Can: Accelerating Diffusion Models through Block Caching<br>*Felix Wimbauer; Bichen Wu; Edgar Schoenfeld; Xiaoliang Dai et al.*<br>[paper](https://arxiv.org/abs/2312.03209) · `cs.CV` | core<br>image | block/layer | direct reuse / unspecified | unspecified |
+| 2023-12-01<br>2023-12-07 | **DeepCache** — DeepCache: Accelerating Diffusion Models for Free<br>*Xinyin Ma; Gongfan Fang; Xinchao Wang*<br>[paper](https://arxiv.org/abs/2312.00858) · [code](https://github.com/horseee/DeepCache) · `cs.CV` | core<br>image | unspecified | direct reuse / unspecified | unspecified |
+| 2023-05-27<br>2024-01-04 | **FISEdit** — Accelerating Text-to-Image Editing via Cache-Enabled Sparse Diffusion Inference<br>*Zihao Yu; Haoyang Li; Fangcheng Fu; Xupeng Miao et al.*<br>[paper](https://arxiv.org/abs/2305.17423) · [code](https://github.com/Hankpipi/diffusers-hetu) · `cs.CV` | core<br>editing | unspecified | direct reuse / unspecified | unspecified |
+
+## Contributing
 
-  *Zheng, Zeyi and others.*
+See [CONTRIBUTING.md](CONTRIBUTING.md). New entries must include a public primary source and all taxonomy fields.
 
-  [[Paper](-)] [[Code](https://github.com/chengzeyi/ParaAttention)] ![](https://img.shields.io/badge/FBCache-blue) ![](https://img.shields.io/badge/Video_Generation-green) ![](https://img.shields.io/badge/Context_Parallel-orange) ![](https://img.shields.io/badge/First_Block_Cache-orange)
+## Acknowledgments
 
-- **[26] FlexCache: Flexible Approximate Cache System for Video Diffusion**, arXiv 2025.
-
-  *University of Waterloo Research Team.*
-
-  [[Paper](https://arxiv.org/pdf/2501.04012)] ![](https://img.shields.io/badge/FlexCache-blue) ![](https://img.shields.io/badge/Video_Generation-green) ![](https://img.shields.io/badge/Approximate_Cache-orange)
-
-- **[27] Token Pruning for Caching Better: 9 Times Acceleration on Stable Diffusion for Free**, arXiv 2025.
-
-  *Evelyn Zhang and Bang Xiao and Jiayi Tang and Qianli Ma and Chang Zou and others.*
-
-  [[Paper](https://arxiv.org/pdf/2501.00375)] ![](https://img.shields.io/badge/DaTo-blue) ![](https://img.shields.io/badge/Image_Generation-green) ![](https://img.shields.io/badge/Text2Image-green) ![](https://img.shields.io/badge/Token_Pruning-orange) ![](https://img.shields.io/badge/Caching-orange)
-
-- **[28] Accelerating Diffusion Transformer via Error-Optimized Cache**, arXiv 2025.
-
-  *University of Science and Technology of China Research Team.*
-
-  [[Paper](https://arxiv.org/pdf/2501.19243)] [[Code](https://github.com/qiujx0520/EOC_MM2025)] ![](https://img.shields.io/badge/Error_Optimized_Cache-blue) ![](https://img.shields.io/badge/Image_Generation-green) ![](https://img.shields.io/badge/Error_Optimization-orange)
-
-- **[29] Real-Time Video Generation with Pyramid Attention Broadcast**, ICLR 2025.
-
-  *Xuanlei Zhao and Xiaolong Jin and Kai Wang and Yang You.*
-  
-  [[Paper](https://arxiv.org/pdf/2408.12588)] [[Code](https://github.com/NUS-HPC-AI-Lab/OpenDiT)] ![](https://img.shields.io/badge/PAB-blue) ![](https://img.shields.io/badge/Image_Generation-green) ![](https://img.shields.io/badge/Video_Generation-green) ![](https://img.shields.io/badge/Pyramid_Attention-orange)
-
-- **[30] MoDM: Efficient Serving for Image Generation via Mixture-of-Diffusion Models**, arXiv 2025.
-
-  *University of Michigan Research Team.*
-
-  [[Paper](https://arxiv.org/pdf/2503.11972)] [[Code](https://github.com/stsxxx/MoDM)] ![](https://img.shields.io/badge/MoDM-blue) ![](https://img.shields.io/badge/Image_Generation-green) ![](https://img.shields.io/badge/Mixture_of_Models-orange)
-
-- **[31] BlockDance: Reuse Structurally Similar Spatio-Temporal Features to Accelerate Diffusion Transformers**, CVPR 2025.
-
-  *Fudan University Research Team.*
-
-  [[Paper](https://arxiv.org/pdf/2503.15927)] ![](https://img.shields.io/badge/BlockDance-blue) ![](https://img.shields.io/badge/Video_Generation-green) ![](https://img.shields.io/badge/Spatial_Temporal_Reuse-orange)
-
-- **[32] From Reusing to Forecasting: Accelerating Diffusion Models with TaylorSeers**, ICCV 2025.
-
-  *Chang Zou and others.*
-
-  [[Paper](https://arxiv.org/pdf/2503.06923)] [[Code](https://github.com/Shenyi-Z/TaylorSeer)] ![](https://img.shields.io/badge/TaylorSeer-blue) ![](https://img.shields.io/badge/Image_Generation-green) ![](https://img.shields.io/badge/Video_Generation-green) ![](https://img.shields.io/badge/Taylor_Expansion-orange)
-
-- **[33] FEB-Cache: Frequency-Guided Exposure Bias Reduction for Enhancing Diffusion Transformer Caching**, arXiv 2025.
-
-  *Xu, Haohang and Zou, Chang and Liu, Xuyang and Guo, Runlin and He, Conghui and others.*
-  
-  [[Paper](https://arxiv.org/pdf/2503.07120)] [[Code](https://github.com/aSleepyTree/EB-Cache)] ![](https://img.shields.io/badge/FEB_Cache-blue) ![](https://img.shields.io/badge/Image_Generation-green) ![](https://img.shields.io/badge/Frequency_Guided-orange)
-
-- **[34] CacheQuant: Comprehensively Accelerated Diffusion Models**, CVPR 2025.
-
-  *Zhang, Evelyn and Tang, Jiayi and others.*
-
-  [[Paper](https://arxiv.org/pdf/2503.01323)] [[Code](https://github.com/BienLuky/CacheQuant)] ![](https://img.shields.io/badge/CacheQuant-blue) ![](https://img.shields.io/badge/Image_Generation-green) ![](https://img.shields.io/badge/Cache+Quantization-orange)
-
-- **[35] QuantCache: Adaptive Importance-Guided Quantization with Hierarchical Latent and Layer Caching for Video Generation**, ICCV 2025.
-
-  *Wu, Junyi and Zou, Chang and Liu, Xuyang and Guo, Runlin and Xu, Haohang and others.*
-  
-  [[Paper](https://arxiv.org/pdf/2503.06545)] [[Code](https://github.com/JunyiWuCode/QuantCache)] ![](https://img.shields.io/badge/QuantCache-blue) ![](https://img.shields.io/badge/Video_Generation-green) ![](https://img.shields.io/badge/Quantization+Cache-orange)
-
-- **[36] AB-Cache: Training-Free Acceleration of Diffusion Models via Adams-Bashforth Cached Feature Reuse**, arXiv 2025.
-
-  *Xu, Haohang and Zou, Chang and Liu, Xuyang and Guo, Runlin and He, Conghui and others.*
-  
-  [[Paper](https://arxiv.org/pdf/2504.10540)] ![](https://img.shields.io/badge/AB_Cache-blue) ![](https://img.shields.io/badge/Image_Generation-green) ![](https://img.shields.io/badge/Adams_Bashforth-orange)
-
-- **[37] ProfilingDiT: Model Reveals What to Cache: Profiling-Based Feature Reuse for Video Diffusion Models**, arXiv 2025.
-
-  *Huazhong University of Science and Technology Research Team.*
-
-  [[Paper](https://arxiv.org/pdf/2504.03140)] [[Code](https://github.com/GeekGuru123/ProfilingDiT)] ![](https://img.shields.io/badge/ProfilingDiT-blue) ![](https://img.shields.io/badge/Video_Generation-green) ![](https://img.shields.io/badge/Profiling_Based-orange)
-
-- **[38] Compute only 16 tokens in one timestep: Accelerating Diffusion Transformers with Cluster-Driven Feature Caching**, ACM MM 2025.
-
-  *Zheng, Zhixin and Zou, Chang and Liu, Xuyang and others.*
-  
-  [[Paper](https://arxiv.org/pdf/2509.10312v1)] [[Code](https://github.com/Shenyi-Z/Cache4Diffusion)] ![](https://img.shields.io/badge/ClusCa-blue) ![](https://img.shields.io/badge/Image_Generation-green) ![](https://img.shields.io/badge/Video_Generation-green) ![](https://img.shields.io/badge/Cluster_Cache-orange)
-
-- **[39] SpeCa: Accelerating Diffusion Transformers with Speculative Feature Caching**, ACM MM 2025.
-
-  *Zou, Chang and Liu, Xuyang and Guo, Runlin and others.*
-  
-  [[Paper](-)] [[Code](https://github.com/Shenyi-Z/Cache4Diffusion/)] ![](https://img.shields.io/badge/SpeCa-blue) ![](https://img.shields.io/badge/Image_Generation-green) ![](https://img.shields.io/badge/Video_Generation-green) ![](https://img.shields.io/badge/Speculative_Cache-orange)
-
-- **[40] Accelerate Diffusion Transformers with Feature Momentum**, arXiv 2025.
-
-  *Liu, Xuyang and Zou, Chang and Guo, Runlin and others.*
-  
-  [[Paper](-)] [[Code](https://github.com/Shenyi-Z/Cache4Diffusion/)] ![](https://img.shields.io/badge/FeMO-blue) ![](https://img.shields.io/badge/Image_Generation-green) ![](https://img.shields.io/badge/Video_Generation-green) ![](https://img.shields.io/badge/Momentum-orange)
-
-- **[41] Foresight: Adaptive Layer Reuse for Accelerated and High-Quality Text-to-Video Generation**, NeurIPS 2025.
-
-  *The University of British Columbia and d-Matrix Research Team.*
-
-  [[Paper](https://arxiv.org/pdf/2506.00329)] [[Code](https://github.com/STAR-Laboratory/foresight)] ![](https://img.shields.io/badge/Foresight-blue) ![](https://img.shields.io/badge/Text2Video-green) ![](https://img.shields.io/badge/Adaptive_Layer_Reuse-orange)
-
-- **[42] ParaStep: Communication-Efficient Diffusion Denoising Parallelization via Reuse-then-Predict Mechanism**, arXiv 2025.
-
-  *Shanghai Jiao Tong University Research Team.*
-
-  [[Paper](https://arxiv.org/pdf/2505.14741)] ![](https://img.shields.io/badge/ParaStep-blue) ![](https://img.shields.io/badge/Image_Generation-green) ![](https://img.shields.io/badge/Parallel-orange)
-
-- **[43] RainFusion: Adaptive Video Generation Acceleration via Multi-Dimensional Visual Redundancy**, arXiv 2025.
-
-  *Huawei Technologies Co., Ltd Research Team.*
-
-  [[Paper](https://arxiv.org/pdf/2505.21036)] ![](https://img.shields.io/badge/RainFusion-blue) ![](https://img.shields.io/badge/Video_Generation-green) ![](https://img.shields.io/badge/Visual_Redundancy-orange)
-
-- **[44] Accelerating Diffusion Transformer via Increment-Calibrated Caching with Channel-Aware Singular Value Decomposition**, CVPR 2025.
-
-  *Qiu, Jianxin and others.*
-
-  [[Paper](https://arxiv.org/pdf/2505.05829)] [[Code](https://github.com/ccccczzy/icc)] ![](https://img.shields.io/badge/ICC-blue) ![](https://img.shields.io/badge/Image_Generation-green) ![](https://img.shields.io/badge/Increment_Calibrated-orange) ![](https://img.shields.io/badge/SVD-orange)
-
-- **[45] FastCache: Fast Caching for Diffusion Transformer Through Learnable Linear Approximation**, CVPR 2025.
-
-  *Liu, Noak and others.*
-
-  [[Paper](https://arxiv.org/pdf/2505.20353)] [[Code](https://github.com/NoakLiu/FastCache-xDiT)] ![](https://img.shields.io/badge/FastCache-blue) ![](https://img.shields.io/badge/Image_Generation-green) ![](https://img.shields.io/badge/Linear_Approximation-orange)
-
-- **[46] Chipmunk: Training-Free Acceleration of Diffusion**, ICML 2025.
-
-  *University of California Research Team.*
-
-  [[Paper](https://arxiv.org/pdf/2506.03275)] [[Code](https://github.com/sandyresearch/chipmunk)] ![](https://img.shields.io/badge/Chipmunk-blue) ![](https://img.shields.io/badge/Image_Generation-green) ![](https://img.shields.io/badge/Training_Free-orange)
-
-- **[47] ECAD: Evolutionary Caching to Accelerate Your Off-the-Shelf Diffusion Model**, arXiv 2025.
-
-  *University of Maryland Research Team.*
-
-  [[Paper](https://arxiv.org/pdf/2506.15682)] [[Code](https://github.com/aniaggarwal/ecad)] ![](https://img.shields.io/badge/ECAD-blue) ![](https://img.shields.io/badge/Image_Generation-green) ![](https://img.shields.io/badge/Evolutionary_Caching-orange)
-
-- **[48] MagCache: Fast Video Generation with Magnitude-Aware Cache**, arXiv 2025.
-
-  *Peking University Research Team.*
-
-  [[Paper](https://arxiv.org/pdf/2506.09045)] [[Code](https://github.com/Zehong-Ma/MagCache)] ![](https://img.shields.io/badge/MagCache-blue) ![](https://img.shields.io/badge/Video_Generation-green) ![](https://img.shields.io/badge/Magnitude_Aware-orange)
-
-- **[49] DBPrune: Dynamic Block Prune with Residual Caching**, arXiv 2025.
-
-  *Vipshop Research Team.*
-
-  [[Paper](-)] [[Code](https://github.com/vipshop/cache-dit)] ![](https://img.shields.io/badge/DBPrune-blue) ![](https://img.shields.io/badge/Image_Generation-green) ![](https://img.shields.io/badge/Video_Generation-green) ![](https://img.shields.io/badge/Block_Pruning-orange)
-
-- **[50] DBCache: Dual Block Caching for Diffusion Transformers**, arXiv 2025.
-
-  *Vipshop Research Team.*
-
-  [[Paper](-)] [[Code](https://github.com/vipshop/cache-dit)] ![](https://img.shields.io/badge/DBCache-blue) ![](https://img.shields.io/badge/Image_Generation-green) ![](https://img.shields.io/badge/Video_Generation-green) ![](https://img.shields.io/badge/Dual_Block_Cache-orange)
-
-- **[51] Block-wise Adaptive Caching for Accelerating Diffusion Policy**, arXiv 2025.
-
-  *Zhang, Yunbo and Liu, Zhenyu and others.*
-
-  [[Paper](https://arxiv.org/pdf/2506.13456)] ![](https://img.shields.io/badge/BACache-blue) ![](https://img.shields.io/badge/Diffusion_Policy-green) ![](https://img.shields.io/badge/Adaptive_Cache-orange)
-
-- **[52] Accelerating Vision Diffusion Transformers with Skip Branches**, ICCV 2025.
-
-  *Chen, Guanjie and Zhao, Xinyu and Zhou, Yucheng and Chen, Tianlong and Yu, Cheng.*
-
-  [[Paper](https://arxiv.org/pdf/2411.17616v1)] [[Code](https://github.com/OpenSparseLLMs/Skip-DiT)] ![](https://img.shields.io/badge/SkipCache-blue) ![](https://img.shields.io/badge/Image_Generation-green) ![](https://img.shields.io/badge/Video_Generation-green) ![](https://img.shields.io/badge/Skip_Branch-orange)
-
-- **[53] Forecast then Calibrate: Feature Caching as ODE for Efficient Diffusion Transformers**, arXiv 2025.
-
-  *Zou, Chang and Liu, Xuyang and Guo, Runlin and others.*
-
-  [[Paper](https://arxiv.org/pdf/2508.16211)] [[Code](https://github.com/Shenyi-Z/Cache4Diffusion/)] ![](https://img.shields.io/badge/FoCa-blue) ![](https://img.shields.io/badge/Image_Generation-green) ![](https://img.shields.io/badge/Video_Generation-green) ![](https://img.shields.io/badge/ODE-orange)
-
-- **[54] HiCache: Training-free Acceleration of Diffusion Models via Hermite Polynomial-based Feature Caching**, arXiv 2025.
-
-  *Guo, Runlin and Zou, Chang and Liu, Xuyang and others.*
-
-  [[Paper](https://arxiv.org/pdf/2508.16984)] [[Code](https://github.com/Shenyi-Z/Cache4Diffusion/)] ![](https://img.shields.io/badge/HiCache-blue) ![](https://img.shields.io/badge/Image_Generation-green) ![](https://img.shields.io/badge/Video_Generation-green) ![](https://img.shields.io/badge/Hermite_Polynomial-orange)
-
-- **[55] WaveEx: Accelerating Flow Matching-based Speech Generation via Wavelet-guided Extrapolation**, arXiv 2025.
-
-  *Guo, Runlin and Zou, Chang and Liu, Xuyang and others.*
-
-  [[Paper](-)] [[Code](https://github.com/Shenyi-Z/Cache4Diffusion/)] ![](https://img.shields.io/badge/WaveEx-blue) ![](https://img.shields.io/badge/Speech_Generation-green) ![](https://img.shields.io/badge/Wavelet-orange)
-
-- **[56] EasyCache: Less is Enough: Training-Free Video Diffusion Acceleration via Runtime-Adaptive Caching**, arXiv 2025.
-
-  *Huazhong University of Science and Technology Research Team.*
-
-  [[Paper](https://arxiv.org/pdf/2507.02860)] [[Code](https://github.com/H-EmbodVis/EasyCache)] ![](https://img.shields.io/badge/EasyCache-blue) ![](https://img.shields.io/badge/Video_Generation-green) ![](https://img.shields.io/badge/Runtime_Adaptive-orange)
-
-- **[57] Accelerating Diffusion Transformer via Gradient-Optimized Cache**, ICCV 2025.
-
-  *Qiu, Jianxin and others.*
-
-  [[Paper](https://arxiv.org/pdf/2503.05156)] [[Code](https://github.com/qiujx0520/GOC_ICCV2025)] ![](https://img.shields.io/badge/GOC-blue) ![](https://img.shields.io/badge/Image_Generation-green) ![](https://img.shields.io/badge/Gradient_Optimized-orange)
-
-- **[58] TaoCache: Structure-Maintained Video Generation Acceleration**, arXiv 2025.
-
-  *Huawei Research Team.*
-
-  [[Paper](https://arxiv.org/pdf/2508.08978)] ![](https://img.shields.io/badge/TaoCache-blue) ![](https://img.shields.io/badge/Video_Generation-green) ![](https://img.shields.io/badge/Structure_Maintained-orange)
-
-- **[59] DiCache: Let Diffusion Model Determine Its Own Cache**, arXiv 2025.
-
-  *Shanghai Jiao Tong University Research Team.*
-
-  [[Paper](https://arxiv.org/pdf/2508.17356)] [[Code](https://github.com/Bujiazi/DiCache)] ![](https://img.shields.io/badge/DiCache-blue) ![](https://img.shields.io/badge/Image_Generation-green) ![](https://img.shields.io/badge/Self_Determined-orange)
-
-- **[60] HERO: Hierarchical Extrapolation and Refresh for Efficient World Model**, arXiv 2025.
-
-  *Tsinghua University Research Team.*
-
-  [[Paper](https://arxiv.org/pdf/2508.17588)] ![](https://img.shields.io/badge/HERO-blue) ![](https://img.shields.io/badge/World_Model-green) ![](https://img.shields.io/badge/Hierarchical-orange)
-
-- **[61] ERTACache: Error Rectification and Timesteps Adjustment for Efficient Diffusion**, arXiv 2025.
-
-  *ByteDance Research Team.*
-
-  [[Paper](https://arxiv.org/pdf/2508.21091)] [[Code](https://github.com/bytedance/ERTACache)] ![](https://img.shields.io/badge/ERTACache-blue) ![](https://img.shields.io/badge/Image_Generation-green) ![](https://img.shields.io/badge/Error_Rectification-orange)
-
-- **[62] OmniCache: A Trajectory-Oriented Global Perspective on Training-Free Cache Reuse for Diffusion Transformer Models**, ICCV 2025.
-
-  *Zhipu AI Research Team.*
-
-  [[Paper](https://arxiv.org/pdf/2508.16212)] ![](https://img.shields.io/badge/OmniCache-blue) ![](https://img.shields.io/badge/Image_Generation-green) ![](https://img.shields.io/badge/Video_Generation-green) ![](https://img.shields.io/badge/Trajectory_Oriented-orange)
-
-- **[63] MixCache: Mixture-of-Cache for Video Diffusion Transformer Acceleration**, arXiv 2025.
-
-  *Sun Yat-sen University Research Team.*
-
-  [[Paper](https://arxiv.org/pdf/2508.12691v1)] ![](https://img.shields.io/badge/MixCache-blue) ![](https://img.shields.io/badge/Video_Generation-green) ![](https://img.shields.io/badge/Mixture_of_Cache-orange)
-
-- **[64] Z-Cache: Accelerating Diffusion Transformers via Self-Reflection**, arXiv 2025.
-
-  *Zou, Chang and Liu, Xuyang and Guo, Runlin and others.*
-
-  [[Paper](-)] [[Code](https://github.com/Shenyi-Z/Cache4Diffusion/)] ![](https://img.shields.io/badge/Z_Cache-blue) ![](https://img.shields.io/badge/Image_Generation-green) ![](https://img.shields.io/badge/Video_Generation-green) ![](https://img.shields.io/badge/Self_Reflection-orange)
-
-- **[65] SpecDiff: Accelerating Diffusion Model Inference with Self-Speculation**, arXiv 2025.
-
-  *Shanghai Jiao Tong University Research Team.*
-
-  [[Paper](https://arxiv.org/pdf/2509.13848)] ![](https://img.shields.io/badge/SpecDiff-blue) ![](https://img.shields.io/badge/Image_Generation-green) ![](https://img.shields.io/badge/Self_Speculation-orange)
-
-- **[66] BWCache: Accelerating Video Diffusion Transformers through Block-Wise Caching**, arXiv 2025.
-
-  *Beijing Normal University Research Team.*
-
-  [[Paper](https://arxiv.org/pdf/2509.13789)] ![](https://img.shields.io/badge/BWCache-blue) ![](https://img.shields.io/badge/Video_Generation-green) ![](https://img.shields.io/badge/Block_Wise-orange)
-
-- **[67] DiTReducio: A Training-Free Acceleration for DiT-Based TTS via Progressive Calibration**, arXiv 2025.
-
-  *Xiamen University, Zhejiang University, Wuhan University Research Team.*
-
-  [[Paper](https://arxiv.org/pdf/2509.09748)] ![](https://img.shields.io/badge/DiTReducio-blue) ![](https://img.shields.io/badge/TTS-green) ![](https://img.shields.io/badge/Progressive_Calibration-orange)
-
-- **[68] LightningCP: Lightning Fast Caching-based Parallel Denoising Prediction for Accelerating Talking Head Generation**, arXiv 2025.
-
-  *Nanyang Technological University Research Team.*
-
-  [[Paper](https://arxiv.org/pdf/2509.00052)] ![](https://img.shields.io/badge/LightningCP-blue) ![](https://img.shields.io/badge/Talking_Head-green) ![](https://img.shields.io/badge/Parallel_Denoising-orange)
-
-
-
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 🙏 Acknowledgments
-
-Thanks to all researchers and contributors who have worked on diffusion model acceleration and caching techniques. 
+Maintained by EPIC Lab at Shanghai Jiao Tong University. Contributions and corrections are welcome through issues and pull requests.
