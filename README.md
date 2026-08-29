@@ -3,7 +3,7 @@
 # 🎨 Awesome Diffusion Acceleration Cache 🚀
 
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
-![Papers: 147](https://img.shields.io/static/v1?label=Papers&message=147&color=ff69b4)
+![Papers: 148](https://img.shields.io/static/v1?label=Papers&message=148&color=ff69b4)
 ![Verified: 2026-07-23](https://img.shields.io/static/v1?label=Verified&message=2026-07-23&color=success)
 ![Metadata: arXiv synced](https://img.shields.io/static/v1?label=Metadata&message=arXiv+synced&color=informational)
 
@@ -29,15 +29,15 @@
 
 <div align="center">
 
-![Total papers: 147](https://img.shields.io/static/v1?label=Total+papers&message=147&color=ff69b4)
-![2025–2026: 121](https://img.shields.io/static/v1?label=2025%E2%80%932026&message=121&color=blueviolet)
-![Revised papers: 73](https://img.shields.io/static/v1?label=Revised+papers&message=73&color=informational)
-![Core methods: 99](https://img.shields.io/static/v1?label=Core+methods&message=99&color=brightgreen)
+![Total papers: 148](https://img.shields.io/static/v1?label=Total+papers&message=148&color=ff69b4)
+![2025–2026: 122](https://img.shields.io/static/v1?label=2025%E2%80%932026&message=122&color=blueviolet)
+![Revised papers: 74](https://img.shields.io/static/v1?label=Revised+papers&message=74&color=informational)
+![Core methods: 100](https://img.shields.io/static/v1?label=Core+methods&message=100&color=brightgreen)
 ![Systems: 6](https://img.shields.io/static/v1?label=Systems&message=6&color=orange)
 ![Adjacent: 39](https://img.shields.io/static/v1?label=Adjacent&message=39&color=yellow)
 
 ![Image: 70](https://img.shields.io/static/v1?label=Image&message=70&color=2ea44f)
-![Video: 37](https://img.shields.io/static/v1?label=Video&message=37&color=1f6feb)
+![Video: 38](https://img.shields.io/static/v1?label=Video&message=38&color=1f6feb)
 ![3D / 4D: 5](https://img.shields.io/static/v1?label=3D+%2F+4D&message=5&color=0ea5e9)
 ![World models: 9](https://img.shields.io/static/v1?label=World+models&message=9&color=d73a49)
 ![WAM: 2](https://img.shields.io/static/v1?label=WAM&message=2&color=fb7185)
@@ -73,7 +73,15 @@ The labels deliberately separate **what is cached**, **how it is reused**, and *
 ### 🗓 2026
 
 <details open>
-<summary><b>2026 · 57 papers</b></summary>
+<summary><b>2026 · 58 papers</b></summary>
+
+- **[148] CachedSearch: Training-Free Cached Exploration for Test-Time Search in Video Diffusion**
+
+  *Shreshth Saini; Neil Birkbeck; Yilin Wang; Balu Adsumilli; Alan C. Bovik*
+
+  [Paper](https://arxiv.org/abs/2607.23159) · [Code](https://github.com/shreshthsaini/CachedSearch) · `submitted 2026-07-25` · `revised 2026-07-30` · `cs.AI`
+
+  ![Method: CachedSearch](https://img.shields.io/static/v1?label=Method&message=CachedSearch&color=blue) ![Scope: video](https://img.shields.io/static/v1?label=Scope&message=video&color=brightgreen) ![Reuse: direct reuse](https://img.shields.io/static/v1?label=Reuse&message=direct+reuse&color=8a2be2) ![Policy: adaptive](https://img.shields.io/static/v1?label=Policy&message=adaptive&color=d4a017) ![Training: training-free](https://img.shields.io/static/v1?label=Training&message=training-free&color=success)
 
 - **[147] Evolving Cache Schedules for Fast Diffusion Policy Inference**
 
